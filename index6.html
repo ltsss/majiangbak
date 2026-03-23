@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>無界茶台 | 工业复古茶空间</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --iron: #2c2c2c;
+            --iron-light: #3d3d3d;
+            --rust: #8b4513;
+            --rust-light: #a0522d;
+            --brass: #b5a642;
+            --brass-dark: #968a3a;
+            --concrete: #8a8a8a;
+            --concrete-light: #a8a8a8;
+            --dark: #1a1a1a;
+            --dark-light: #252525;
+            --paper: #e8e4dc;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--dark);
+            color: var(--paper);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Logo - 工业铭牌 */
+        .brand-logo {
+            position: fixed;
+            top: 40px;
+            left: 50px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: var(--iron);
+            border: 3px solid var(--brass);
+            padding: 0;
+            box-shadow: 0 0 20px rgba(181, 166, 66, 0.2);
+        }
+        
+        .brand-logo-text {
+            font-family: 'Oswald', 'Noto Sans SC', sans-serif;
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--brass);
+            letter-spacing: 8px;
+            padding: 15px 25px;
+            text-transform: uppercase;
+            border-right: 2px solid var(--brass);
+        }
+        
+        .brand-logo-sub {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--concrete);
+            letter-spacing: 4px;
+            padding: 15px 20px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        
+        /* Hero - 工业硬核 */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--dark);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/page010_img02.jpeg') center/cover;
+            opacity: 0.2;
+            filter: grayscale(100%) contrast(1.2);
+        }
+        
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(181, 166, 66, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(181, 166, 66, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 60px;
+        }
+        
+        .hero-tag {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 12px;
+            color: var(--brass);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-weight: 400;
+            padding: 10px 30px;
+            border: 2px solid var(--brass);
+            display: inline-block;
+        }
+        
+        .hero-title {
+            font-family: 'Oswald', 'Noto Serif SC', sans-serif;
+            font-size: clamp(64px, 10vw, 120px);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 30px;
+            letter-spacing: 20px;
+            color: var(--paper);
+            text-transform: uppercase;
+            text-shadow: 4px 4px 0 var(--rust);
+        }
+        
+        .hero-title span {
+            display: block;
+            font-size: 0.35em;
+            letter-spacing: 15px;
+            color: var(--brass);
+            margin-top: 20px;
+            font-weight: 300;
+            text-shadow: none;
+        }
+        
+        .hero-line {
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rust), var(--brass), var(--rust));
+            margin: 0 auto 40px;
+        }
+        
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--concrete-light);
+            font-weight: 400;
+            letter-spacing: 6px;
+            line-height: 2;
+            text-transform: uppercase;
+        }
+        
+        /* 品牌区 - 工业质感 */
+        .brand-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 180px 0;
+            background: var(--iron);
+            position: relative;
+            border-top: 4px solid var(--brass);
+            border-bottom: 4px solid var(--brass);
+        }
+        
+        .brand-section::before {
+            content: 'EST. 2024';
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            color: var(--brass);
+            letter-spacing: 4px;
+            border: 2px solid var(--brass);
+            padding: 8px 16px;
+        }
+        
+        .brand-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+        }
+        
+        .brand-image {
+            position: relative;
+            border: 4px solid var(--brass);
+            padding: 20px;
+            background: var(--dark);
+        }
+        
+        .brand-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px dashed var(--rust);
+            z-index: -1;
+        }
+        
+        .brand-image::after {
+            content: 'WUJIE TEA';
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            color: var(--brass);
+            letter-spacing: 3px;
+            background: var(--dark);
+            padding: 5px 10px;
+            border: 1px solid var(--brass);
+        }
+        
+        .brand-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(20%) contrast(1.1);
+        }
+        
+        .brand-content h2 {
+            font-family: 'Oswald', 'Noto Serif SC', sans-serif;
+            font-size: clamp(36px, 4vw, 52px);
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 8px;
+            line-height: 1.3;
+            color: var(--paper);
+            text-transform: uppercase;
+        }
+        
+        .brand-content h2 span {
+            color: var(--brass);
+            display: block;
+            font-size: 0.6em;
+            margin-top: 10px;
+        }
+        
+        .brand-quote {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            line-height: 1.8;
+            color: var(--brass);
+            margin-bottom: 40px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            padding: 30px;
+            border-left: 6px solid var(--rust);
+            background: var(--dark-light);
+        }
+        
+        .brand-text {
+            font-size: 15px;
+            line-height: 2.2;
+            color: var(--concrete-light);
+            margin-bottom: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        /* 产品区 - 工业硬核 */
+        .products-section {
+            padding: 180px 0;
+            background: var(--dark);
+            position: relative;
+        }
+        
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--brass) 0px,
+                var(--brass) 30px,
+                var(--rust) 30px,
+                var(--rust) 60px
+            );
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 140px;
+        }
+        
+        .section-tag {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 12px;
+            color: var(--brass);
+            margin-bottom: 24px;
+            display: block;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        
+        .section-title {
+            font-family: 'Oswald', 'Noto Serif SC', sans-serif;
+            font-size: clamp(48px, 6vw, 72px);
+            font-weight: 700;
+            letter-spacing: 15px;
+            color: var(--paper);
+            text-transform: uppercase;
+        }
+        
+        .product-item {
+            max-width: 1400px;
+            margin: 0 auto 180px;
+            padding: 0 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+        
+        .product-item:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .product-item:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .product-image-wrap {
+            position: relative;
+            background: var(--iron);
+            border: 4px solid var(--brass);
+            padding: 30px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+        
+        .product-image-wrap::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid var(--rust);
+            pointer-events: none;
+        }
+        
+        .product-image-wrap::after {
+            content: '◆';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: var(--brass);
+            background: var(--dark);
+            padding: 0 20px;
+        }
+        
+        .product-image-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(15%) contrast(1.05);
+            transition: transform 0.5s ease;
+        }
+        
+        .product-item:hover .product-image-wrap img {
+            transform: scale(1.02);
+        }
+        
+        .product-tag-corner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--rust);
+            color: var(--paper);
+            padding: 15px 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+            z-index: 10;
+        }
+        
+        .product-info {
+            padding: 30px 0;
+        }
+        
+        .product-info h3 {
+            font-family: 'Oswald', 'Noto Serif SC', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 10px;
+            color: var(--paper);
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 var(--rust);
+        }
+        
+        .product-style-tag {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: var(--brass);
+            margin-bottom: 40px;
+            display: block;
+            font-weight: 400;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border: 2px solid var(--brass);
+            display: inline-block;
+        }
+        
+        .product-desc {
+            font-size: 15px;
+            color: var(--concrete-light);
+            line-height: 2;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .product-price {
+            margin-bottom: 50px;
+            padding-bottom: 50px;
+            border-bottom: 3px solid var(--brass);
+        }
+        
+        .price-original {
+            font-size: 15px;
+            color: var(--concrete);
+            text-decoration: line-through;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 300;
+        }
+        
+        .price-current {
+            font-family: 'Oswald', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--brass);
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 var(--rust);
+        }
+        
+        .price-unit {
+            font-size: 14px;
+            color: var(--concrete);
+            margin-left: 8px;
+            font-weight: 300;
+        }
+        
+        .btn-outline {
+            display: inline-block;
+            padding: 20px 60px;
+            background: var(--brass);
+            color: var(--dark);
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+        
+        .btn-outline:hover {
+            background: var(--rust);
+            color: var(--paper);
+            transform: translateX(5px);
+        }
+        
+        /* 流程区 */
+        .process-section {
+            padding: 180px 0;
+            background: var(--iron-light);
+            position: relative;
+            border-top: 4px solid var(--brass);
+        }
+        
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto 180px;
+            padding: 0 100px;
+        }
+        
+        .process-timeline {
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--brass), var(--rust), var(--brass));
+        }
+        
+        .process-step {
+            position: relative;
+            padding: 40px 0 40px 60px;
+            border-bottom: 1px solid var(--concrete);
+        }
+        
+        .process-step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: -60px;
+            top: 35px;
+            width: 50px;
+            height: 50px;
+            background: var(--brass);
+            color: var(--dark);
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--dark);
+            box-shadow: 0 0 0 4px var(--brass);
+        }
+        
+        .step-content h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            letter-spacing: 4px;
+            color: var(--paper);
+            text-transform: uppercase;
+        }
+        
+        .step-content p {
+            font-size: 15px;
+            color: var(--concrete-light);
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        /* 评价区 */
+        .testimonials {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 100px;
+        }
+        
+        .testimonial-item {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+            padding: 50px;
+            background: var(--dark);
+            border: 3px solid var(--brass);
+            position: relative;
+        }
+        
+        .testimonial-item::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 100px;
+            color: var(--brass);
+            opacity: 0.2;
+            line-height: 1;
+        }
+        
+        .testimonial-item:nth-child(even) {
+            direction: rtl;
+            grid-template-columns: 1.5fr 1fr;
+        }
+        
+        .testimonial-item:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .testimonial-image {
+            border: 3px solid var(--rust);
+            padding: 15px;
+            background: var(--iron);
+        }
+        
+        .testimonial-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(20%);
+        }
+        
+        .testimonial-content {
+            padding: 20px;
+        }
+        
+        .testimonial-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            line-height: 1.8;
+            color: var(--paper);
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--brass);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        
+        .testimonial-author p {
+            font-size: 14px;
+            color: var(--concrete);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        /* CTA区 */
+        .cta-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            text-align: center;
+            padding: 180px 60px;
+            position: relative;
+            border-top: 6px solid var(--brass);
+        }
+        
+        .cta-content {
+            max-width: 700px;
+        }
+        
+        .cta-title {
+            font-family: 'Oswald', 'Noto Serif SC', sans-serif;
+            font-size: clamp(42px, 6vw, 64px);
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 12px;
+            color: var(--paper);
+            text-transform: uppercase;
+            text-shadow: 4px 4px 0 var(--rust);
+        }
+        
+        .cta-subtitle {
+            font-size: 16px;
+            color: var(--concrete-light);
+            margin-bottom: 70px;
+            line-height: 2;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 500px;
+            margin: 0 auto 60px;
+        }
+        
+        .cta-form input {
+            padding: 24px 30px;
+            background: var(--iron);
+            border: 3px solid var(--brass);
+            color: var(--paper);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+        
+        .cta-form input:focus {
+            outline: none;
+            border-color: var(--rust);
+            background: var(--iron-light);
+        }
+        
+        .cta-form input::placeholder {
+            color: var(--concrete);
+            font-weight: 300;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 28px 80px;
+            background: var(--brass);
+            color: var(--dark);
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 10px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+        
+        .btn-primary:hover {
+            background: var(--rust);
+            color: var(--paper);
+            transform: scale(1.05);
+        }
+        
+        .cta-trust {
+            margin-top: 60px;
+        }
+        
+        .cta-trust p {
+            font-size: 14px;
+            color: var(--concrete);
+            letter-spacing: 4px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+        
+        .cta-trust span {
+            color: var(--brass);
+            font-weight: 700;
+        }
+        
+        /* 悬浮CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--brass);
+            padding: 24px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+        }
+        
+        .floating-cta.visible {
+            transform: translateY(0);
+        }
+        
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .brand-logo {
+                top: 30px;
+                left: 30px;
+            }
+            .brand-logo-text {
+                font-size: 22px;
+                padding: 12px 20px;
+            }
+            .brand-container, .product-item, .testimonial-item {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .product-item:nth-child(even), .testimonial-item:nth-child(even) {
+                direction: ltr;
+            }
+            .testimonial-item:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+            .process-timeline {
+                padding-left: 40px;
+            }
+            .step-number {
+                left: -40px;
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            .hero-title {
+                letter-spacing: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .brand-container, .product-item, .testimonials, .process-container {
+                padding: 0 40px;
+            }
+            .hero-title {
+                letter-spacing: 6px;
+                text-shadow: 2px 2px 0 var(--rust);
+            }
+            .product-info h3 {
+                font-size: 42px;
+                letter-spacing: 6px;
+            }
+            .floating-cta {
+                font-size: 16px;
+                letter-spacing: 6px;
+            }
+        }
+        
+        /* 动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="brand-logo">
+        <span class="brand-logo-text">Wujie</span>
+        <span class="brand-logo-sub">無界<br>茶台</span>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <p class="hero-tag">Industrial Vintage</p>
+            <h1 class="hero-title">無界<span>茶台</span></h1>
+            <div class="hero-line"></div>
+            <p class="hero-subtitle">硬核质感 · 复古情怀<br>铁汉柔情的茶空间</p>
+        </div>
+    </section>
+
+    <section class="brand-section" id="brand">
+        <div class="brand-container">
+            <div class="brand-image fade-in">
+                <img src="images/page004_img02.jpeg" alt="無界茶台">
+            </div>
+            <div class="brand-content fade-in">
+                <h2>工业美学<span>复古茶韵</span></h2>
+                <p class="brand-quote">「铁骨铮铮，茶韵悠长」</p>
+                <p class="brand-text">無界茶台，将工业时代的硬核质感与东方茶韵完美融合。裸露的金属、粗犷的木材、复古的黄铜，每一件作品都诉说着时光的故事。</p>
+                <p class="brand-text">我们相信，真正的品质不在于华丽的外表，而在于经得起时间考验的材质与工艺。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="section-header fade-in">
+            <span class="section-tag">Collection</span>
+            <h2 class="section-title">硬核系列</h2>
+        </div>
+
+        <div class="product-item fade-in">
+            <div class="product-image-wrap">
+                <img src="images/chatai1.jpeg" alt="林壑">
+                <span class="product-tag-corner">HOT</span>
+            </div>
+            <div class="product-info">
+                <h3>林壑</h3>
+                <span class="product-style-tag">自然之悦</span>
+                <p class="product-desc">3050×800×730mm<br>结疤白象木纹 · 爵士白大理石<br>硬核外表，自然内核</p>
+                <div class="product-price">
+                    <span class="price-original">原价 ¥68,800</span>
+                    <span class="price-current">¥35,000<span class="price-unit">起</span></span>
+                </div>
+                <a href="#contact" class="btn-outline">立即预约</a>
+            </div>
+        </div>
+
+        <div class="product-item fade-in">
+            <div class="product-image-wrap">
+                <img src="images/chatai2.jpeg" alt="诗意">
+                <span class="product-tag-corner">NEW</span>
+            </div>
+            <div class="product-info">
+                <h3>诗意</h3>
+                <span class="product-style-tag">艺术生活</span>
+                <p class="product-desc">1.8-2.4M 可升降<br>黑胡桃木纹 · 洞石大理石薄片<br>机械美学，智能体验</p>
+                <div class="product-price">
+                    <span class="price-original">原价 ¥98,200</span>
+                    <span class="price-current">¥49,600<span class="price-unit">起</span></span>
+                </div>
+                <a href="#contact" class="btn-outline">立即预约</a>
+            </div>
+        </div>
+
+        <div class="product-item fade-in">
+            <div class="product-image-wrap">
+                <img src="images/chatai3.jpeg" alt="超然">
+                <span class="product-tag-corner">PRO</span>
+            </div>
+            <div class="product-info">
+                <h3>超然</h3>
+                <span class="product-style-tag">意味隽永</span>
+                <p class="product-desc">2.2-2.5M<br>柚木纹 · 茶桌本体木色<br>返璞归真，硬核本色</p>
+                <div class="product-price">
+                    <span class="price-original">原价 ¥88,800</span>
+                    <span class="price-current">¥52,000<span class="price-unit">起</span></span>
+                </div>
+                <a href="#contact" class="btn-outline">立即预约</a>
+            </div>
+        </div>
+
+        <div class="product-item fade-in">
+            <div class="product-image-wrap">
+                <img src="images/chatai4.jpeg" alt="江山">
+                <span class="product-tag-corner">MAX</span>
+            </div>
+            <div class="product-info">
+                <h3>江山</h3>
+                <span class="product-style-tag">隐逸之林</span>
+                <p class="product-desc">2.7-3.5M<br>直纹锯齿纹橡木 · 洞石薄片石脚<br>王者风范，硬核巅峰</p>
+                <div class="product-price">
+                    <span class="price-original">原价 ¥176,000</span>
+                    <span class="price-current">¥93,800<span class="price-unit">起</span></span>
+                </div>
+                <a href="#contact" class="btn-outline">立即预约</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section" id="process">
+        <div class="section-header fade-in">
+            <span class="section-tag">Process</span>
+            <h2 class="section-title">制作流程</h2>
+        </div>
+
+        <div class="process-container fade-in">
+            <div class="process-timeline">
+                <div class="process-step">                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>咨询</h4>
+                        <p>专属顾问一对一服务，了解您的硬核需求</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>设计</h4>
+                        <p>量身定制方案，48小时内出工业级图纸</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>制作</h4>
+                        <p>60天精工打造，每一道工序都经得起检验</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>验收</h4>
+                        <p>视频验货，品质保证，硬核承诺</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>安装</h4>
+                        <p>全国上门安装，终身维护，硬核售后</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header fade-in">
+            <span class="section-tag">Reviews</span>
+            <h2 class="section-title">硬核评价</h2>
+        </div>
+
+        <div class="testimonials">
+            <div class="testimonial-item fade-in">
+                <div class="testimonial-image">
+                    <img src="images/page061_img02.jpeg" alt="客户案例">
+                </div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">作为一个追求硬核质感的男人，这套茶台完全击中了我的审美。金属与木材的结合，工业与茶韵的碰撞，太赞了。</p>
+                    <div class="testimonial-author">
+                        <h4>李总</h4>
+                        <p>科技公司 CEO</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item fade-in">
+                <div class="testimonial-image">
+                    <img src="images/page064_img02.jpeg" alt="客户案例">
+                </div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">选择無界是因为它的工业复古风格。不是那种廉价的复古，而是真正有质感、有历史感的硬核设计。</p>
+                    <div class="testimonial-author">
+                        <h4>王董</h4>
+                        <p>制造业集团董事长</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item fade-in">
+                <div class="testimonial-image">
+                    <img src="images/page071_img02.jpeg" alt="客户案例">
+                </div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">性价比很高，但更重要的是那份硬核品质。木材的厚重、金属的冷峻，都体现了工业时代的精神。</p>
+                    <div class="testimonial-author">
+                        <h4>张先生</h4>
+                        <p>地产公司创始人</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="cta-content fade-in">
+            <h2 class="cta-title">硬核预约</h2>
+            <p class="cta-subtitle">告诉我们您的空间需求与硬核标准<br>48小时内为您定制专属方案</p>
+            
+            <form class="cta-form" onsubmit="event.preventDefault(); alert('感谢您的预约，我们将尽快与您联系！');">
+                <input type="text" placeholder="您的称呼" required>
+                <input type="tel" placeholder="联系电话" required>
+                <input type="text" placeholder="空间面积 / 预算范围">
+                <button type="submit" class="btn-primary">提交预约</button>
+            </form>
+
+            <div class="cta-trust">
+                <p>已服务 <span>2,847</span> 位硬核客户 · 平均节省 <span>62%</span> 预算</p>
+            </div>
+        </div>
+    </section>
+
+    <a href="#contact" class="floating-cta" id="floatingCta">预约</a>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const floatingCta = document.getElementById('floatingCta');
+        window.addEventListener('scroll', () => {
+            const heroHeight = document.querySelector('.hero').offsetHeight;
+            if (window.pageYOffset > heroHeight) floatingCta.classList.add('visible');
+            else floatingCta.classList.remove('visible');
+        });
+    </script>
+</body>
+</html>
