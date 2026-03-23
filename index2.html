@@ -687,18 +687,80 @@
         
         @media (max-width: 768px) {
             .brand-container, .product-item, .testimonials, .process-container {
-                padding: 0 40px;
+                padding: 0 24px;
+            }
+            .hero-content {
+                padding: 0 30px;
             }
             .hero-title {
-                letter-spacing: 12px;
+                letter-spacing: 8px;
+                font-size: clamp(36px, 12vw, 72px);
+            }
+            .hero-tag {
+                letter-spacing: 8px;
+                margin-bottom: 30px;
+            }
+            .hero-line {
+                height: 40px;
+                margin-bottom: 20px;
+            }
+            .hero-subtitle {
+                font-size: 13px;
+                letter-spacing: 3px;
+            }
+            .brand-section, .products-section, .testimonials-section, .process-section, .contact-section {
+                min-height: auto;
+                padding: 80px 0;
+            }
+            .brand-section::before {
+                font-size: 120px;
+                top: 40px;
+                right: 20px;
+            }
+            .brand-container {
+                gap: 40px;
+            }
+            .brand-image {
+                padding: 20px;
+            }
+            .section-header {
+                margin-bottom: 60px;
+            }
+            .section-title {
+                font-size: 48px;
+            }
+            .product-item {
+                gap: 40px;
+                margin-bottom: 80px;
             }
             .product-info h3 {
-                font-size: 36px;
-                letter-spacing: 8px;
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+            .product-desc {
+                font-size: 13px;
+            }
+            .testimonials {
+                gap: 30px;
+            }
+            .testimonial-card {
+                padding: 40px 30px;
+            }
+            .process-container {
+                gap: 40px;
+            }
+            .process-step {
+                padding: 30px;
             }
             .floating-cta {
-                font-size: 14px;
-                letter-spacing: 8px;
+                font-size: 12px;
+                letter-spacing: 6px;
+                padding: 16px 24px;
+                bottom: 30px;
+                right: 30px;
+            }
+            .contact-form {
+                padding: 40px 30px;
             }
         }
         
