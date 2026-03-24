@@ -676,6 +676,66 @@
             font-weight: 500;
         }
 
+        /* 表单下拉框样式 */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-label {
+            font-size: 13px;
+            color: var(--gray-light);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        .form-select {
+            padding: 16px 18px;
+            background: var(--black);
+            border: 1px solid var(--gray-dark);
+            color: #fafafa;
+            font-size: 14px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            cursor: pointer;
+        }
+        .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: rgba(201,164,92,0.05);
+        }
+        .form-select option {
+            background: var(--black);
+            color: #fafafa;
+            padding: 8px;
+        }
+
+        /* 返回按钮 */
+        .modal-back {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 32px;
+            height: 32px;
+            background: transparent;
+            border: 1px solid var(--gray-dark);
+            color: var(--gray-light);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+        .modal-back:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
         /* 动画 */
         .fade-in { 
             opacity: 0; 
@@ -910,12 +970,55 @@
         </div>
     </section>
 
-    <!-- 弹窗表单 -->
-    <div class="modal-overlay" id="modalOverlay">
+    <!-- 弹窗 - 步骤1：选择产品 -->
+    <div class="modal-overlay" id="modalStep1">
         <div class="modal-content">
-            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-close" id="closeStep1">&times;</button>
+            <h2 class="modal-title">选择您心仪的茶台</h2>
+            <p class="modal-subtitle">请配置您想要的产品规格</p>
+            
+            <form class="modal-form" id="productForm">
+                <div class="form-group">
+                    <label class="form-label">产品系列</label>
+                    <select class="form-select" id="productSeries" required>
+                        <option value="">请选择系列</option>
+                        <option value="linhe">自然之悦·林壑</option>
+                        <option value="shiyi">艺术生活·诗意</option>
+                        <option value="chaoran">意味隽永·超然</option>
+                        <option value="jiangshan">隐逸之林·江山</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">产品型号</label>
+                    <select class="form-select" id="productModel" required>
+                        <option value="">请先选择系列</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">大理石选择</label>
+                    <select class="form-select" id="marbleType" required>
+                        <option value="">请选择大理石</option>
+                        <option value="jazz-white">爵士白大理石</option>
+                        <option value="prada-green">普拉达绿大理石</option>
+                        <option value="cave-stone">复古洞石</option>
+                        <option value="travertine">洞石薄片</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">下一步</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 弹窗 - 步骤2：联系信息 -->
+    <div class="modal-overlay" id="modalStep2">
+        <div class="modal-content">
+            <button class="modal-back" id="backToStep1">&larr;</button>
+            <button class="modal-close" id="closeStep2">&times;</button>
             <h2 class="modal-title">获取专属方案</h2>
-            <p class="modal-subtitle">告诉我们您的办公室面积、称呼、预算<br>48小时内出3D效果图 + 详细报价</p>
+            <p class="modal-subtitle">告诉我们您的联系方式<br>48小时内出3D效果图 + 详细报价</p>
             
             <form class="modal-form" id="bookingForm">
                 <input type="text" placeholder="您的称呼" required>
@@ -952,38 +1055,113 @@
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        // 弹窗控制
-        const modalOverlay = document.getElementById('modalOverlay');
+        // 弹窗控制 - 步骤1和步骤2
+        const modalStep1 = document.getElementById('modalStep1');
+        const modalStep2 = document.getElementById('modalStep2');
         const openModalBtn = document.getElementById('openModal');
-        const closeModalBtn = document.getElementById('modalClose');
+        const closeStep1Btn = document.getElementById('closeStep1');
+        const closeStep2Btn = document.getElementById('closeStep2');
+        const backToStep1Btn = document.getElementById('backToStep1');
+        const productForm = document.getElementById('productForm');
         const bookingForm = document.getElementById('bookingForm');
+        const productSeries = document.getElementById('productSeries');
+        const productModel = document.getElementById('productModel');
 
-        function openModal() {
-            modalOverlay.style.display = 'flex';
+        // 产品型号数据
+        const models = {
+            'linhe': [
+                { value: '3050', text: '3050×800×730mm' },
+                { value: '2800', text: '2800×750×700mm' }
+            ],
+            'shiyi': [
+                { value: '1800', text: '1.8M 标准款' },
+                { value: '2100', text: '2.1M 升降款' },
+                { value: '2400', text: '2.4M 豪华款' }
+            ],
+            'chaoran': [
+                { value: '2200', text: '2.2M 标准款' },
+                { value: '2350', text: '2.35M 加长款' },
+                { value: '2500', text: '2.5M 尊享款' }
+            ],
+            'jiangshan': [
+                { value: '2700', text: '2.7M 标准款' },
+                { value: '3100', text: '3.1M 加长款' },
+                { value: '3500', text: '3.5M 旗舰款' }
+            ]
+        };
+
+        // 系列改变时更新型号选项
+        productSeries.addEventListener('change', () => {
+            const series = productSeries.value;
+            productModel.innerHTML = '<option value="">请选择型号</option>';
+            if (series && models[series]) {
+                models[series].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model.value;
+                    option.textContent = model.text;
+                    productModel.appendChild(option);
+                });
+            }
+        });
+
+        function openModal(modal) {
+            modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
-            setTimeout(() => modalOverlay.classList.add('active'), 10);
+            setTimeout(() => modal.classList.add('active'), 10);
         }
 
-        function closeModal() {
-            modalOverlay.classList.remove('active');
+        function closeModal(modal) {
+            modal.classList.remove('active');
             setTimeout(() => {
-                modalOverlay.style.display = 'none';
+                modal.style.display = 'none';
                 document.body.style.overflow = '';
             }, 300);
         }
 
-        openModalBtn.addEventListener('click', openModal);
-        closeModalBtn.addEventListener('click', closeModal);
-        
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
+        // 打开步骤1
+        openModalBtn.addEventListener('click', () => openModal(modalStep1));
+
+        // 关闭步骤1
+        closeStep1Btn.addEventListener('click', () => closeModal(modalStep1));
+        modalStep1.addEventListener('click', (e) => {
+            if (e.target === modalStep1) closeModal(modalStep1);
         });
 
+        // 关闭步骤2
+        closeStep2Btn.addEventListener('click', () => {
+            closeModal(modalStep2);
+            productForm.reset();
+            productModel.innerHTML = '<option value="">请先选择系列</option>';
+        });
+        modalStep2.addEventListener('click', (e) => {
+            if (e.target === modalStep2) {
+                closeModal(modalStep2);
+                productForm.reset();
+                productModel.innerHTML = '<option value="">请先选择系列</option>';
+            }
+        });
+
+        // 返回步骤1
+        backToStep1Btn.addEventListener('click', () => {
+            closeModal(modalStep2);
+            setTimeout(() => openModal(modalStep1), 300);
+        });
+
+        // 步骤1提交 - 进入步骤2
+        productForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal(modalStep1);
+            setTimeout(() => openModal(modalStep2), 300);
+        });
+
+        // 步骤2提交
         bookingForm.addEventListener('submit', (e) => {
             e.preventDefault();
             alert('感谢您的预约，我们将尽快与您联系！');
-            closeModal();
+            closeModal(modalStep2);
             bookingForm.reset();
+            productForm.reset();
+            productModel.innerHTML = '<option value="">请先选择系列</option>';
         });
     </script>
 </body>
