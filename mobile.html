@@ -736,6 +736,35 @@
             color: var(--gold);
         }
 
+        /* 预计价格显示 */
+        .price-estimate {
+            background: var(--black);
+            border: 1px solid var(--gray-dark);
+            border-radius: 4px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+        }
+        .price-label {
+            font-size: 13px;
+            color: var(--gray-light);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        .price-value {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        .price-value.empty {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
         /* 动画 */
         .fade-in { 
             opacity: 0; 
@@ -1006,7 +1035,12 @@
                         <option value="travertine">洞石薄片</option>
                     </select>
                 </div>
-                
+
+                <div class="price-estimate" id="priceEstimate">
+                    <span class="price-label">预计价格</span>
+                    <span class="price-value" id="priceValue">--</span>
+                </div>
+
                 <button type="submit" class="btn-primary">下一步</button>
             </form>
         </div>
@@ -1070,25 +1104,57 @@
         // 产品型号数据
         const models = {
             'linhe': [
-                { value: '3050', text: '3050×800×730mm' },
-                { value: '2800', text: '2800×750×700mm' }
+                { value: '3050', text: '3050×800×730mm', price: 35000 },
+                { value: '2800', text: '2800×750×700mm', price: 32000 }
             ],
             'shiyi': [
-                { value: '1800', text: '1.8M 标准款' },
-                { value: '2100', text: '2.1M 升降款' },
-                { value: '2400', text: '2.4M 豪华款' }
+                { value: '1800', text: '1.8M 标准款', price: 49600 },
+                { value: '2100', text: '2.1M 升降款', price: 56000 },
+                { value: '2400', text: '2.4M 豪华款', price: 62000 }
             ],
             'chaoran': [
-                { value: '2200', text: '2.2M 标准款' },
-                { value: '2350', text: '2.35M 加长款' },
-                { value: '2500', text: '2.5M 尊享款' }
+                { value: '2200', text: '2.2M 标准款', price: 52000 },
+                { value: '2350', text: '2.35M 加长款', price: 55000 },
+                { value: '2500', text: '2.5M 尊享款', price: 58000 }
             ],
             'jiangshan': [
-                { value: '2700', text: '2.7M 标准款' },
-                { value: '3100', text: '3.1M 加长款' },
-                { value: '3500', text: '3.5M 旗舰款' }
+                { value: '2700', text: '2.7M 标准款', price: 93800 },
+                { value: '3100', text: '3.1M 加长款', price: 108000 },
+                { value: '3500', text: '3.5M 旗舰款', price: 128000 }
             ]
         };
+
+        // 大理石加价
+        const marblePrices = {
+            'jazz-white': 0,
+            'prada-green': 5000,
+            'cave-stone': 3000,
+            'travertine': 4000
+        };
+
+        const priceValue = document.getElementById('priceValue');
+        const marbleType = document.getElementById('marbleType');
+
+        // 更新预计价格
+        function updatePrice() {
+            const series = productSeries.value;
+            const model = productModel.value;
+            const marble = marbleType.value;
+
+            if (!series || !model || !marble) {
+                priceValue.textContent = '--';
+                priceValue.classList.add('empty');
+                return;
+            }
+
+            const modelData = models[series].find(m => m.value === model);
+            const basePrice = modelData ? modelData.price : 0;
+            const marbleAdd = marblePrices[marble] || 0;
+            const totalPrice = basePrice + marbleAdd;
+
+            priceValue.textContent = '¥' + totalPrice.toLocaleString();
+            priceValue.classList.remove('empty');
+        }
 
         // 系列改变时更新型号选项
         productSeries.addEventListener('change', () => {
@@ -1099,10 +1165,18 @@
                     const option = document.createElement('option');
                     option.value = model.value;
                     option.textContent = model.text;
+                    option.dataset.price = model.price;
                     productModel.appendChild(option);
                 });
             }
+            updatePrice();
         });
+
+        // 型号改变时更新价格
+        productModel.addEventListener('change', updatePrice);
+
+        // 大理石改变时更新价格
+        marbleType.addEventListener('change', updatePrice);
 
         function openModal(modal) {
             modal.style.display = 'flex';
