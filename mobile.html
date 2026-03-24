@@ -44,22 +44,19 @@
             align-items: center;
             justify-content: space-between;
         }
-        .mobile-logo {
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-logo img { height: 32px; width: auto; opacity: 0.9; filter: brightness(1.2); }
+        .brand-logo-text {
             font-family: 'Noto Serif SC', serif;
             font-size: 20px;
             font-weight: 500;
             color: var(--gold);
             letter-spacing: 6px;
-        }
-        .mobile-header-btn {
-            padding: 8px 16px;
-            background: var(--gold);
-            color: var(--black);
-            font-size: 12px;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-decoration: none;
-            border-radius: 2px;
         }
 
         /* Hero区域 - 全屏 */
@@ -600,8 +597,10 @@
 <body>
     <!-- 顶部导航 -->
     <header class="mobile-header">
-        <div class="mobile-logo">無界茶台</div>
-        <a href="#contact" class="mobile-header-btn">预约</a>
+        <div class="brand-logo">
+            <span class="brand-logo-text">無界茶台</span>
+            <img src="images/logo_無界_主logo_高清.jpg" alt="無界">
+        </div>
     </header>
 
     <!-- Hero区域 -->
@@ -619,7 +618,7 @@
             <h1 class="hero-title">無界<span>茶台</span></h1>
             <div class="hero-line"></div>
             <p class="hero-subtitle">只卖高端 · 不做杂货铺<br>为您打造独属的生意场</p>
-            <a href="#contact" class="hero-cta">立即预约</a>
+
         </div>
     </section>
 
@@ -823,7 +822,7 @@
     </section>
 
     <!-- 底部固定CTA -->
-    <a href="#contact" class="floating-cta">立即预约</a>
+    <a href="#contact" class="floating-cta">预约品鉴</a>
 
     <script>
         // Hero轮播
