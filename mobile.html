@@ -556,12 +556,124 @@
             justify-content: center; 
             align-items: center; 
             z-index: 999; 
-            text-decoration: none; 
+            border: none;
+            width: 100%;
             font-family: 'Noto Serif SC', serif; 
             font-size: 16px; 
             font-weight: 400; 
             color: var(--black); 
             letter-spacing: 4px; 
+            cursor: pointer;
+        }
+
+        /* 弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10,10,10,0.95);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background: var(--black-light);
+            border: 1px solid var(--gray-dark);
+            border-radius: 8px;
+            padding: 32px 24px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: transparent;
+            border: 1px solid var(--gray-dark);
+            color: var(--gray-light);
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+        .modal-close:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .modal-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 12px;
+            letter-spacing: 4px;
+            text-align: center;
+        }
+        .modal-subtitle {
+            font-size: 13px;
+            color: var(--gray-light);
+            margin-bottom: 24px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .modal-form input {
+            padding: 16px 18px;
+            background: var(--black);
+            border: 1px solid var(--gray-dark);
+            color: #fafafa;
+            font-size: 14px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        .modal-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(201,164,92,0.05);
+        }
+        .modal-form input::placeholder {
+            color: var(--gray);
+            font-weight: 300;
+        }
+        .modal-trust {
+            text-align: center;
+        }
+        .modal-trust p {
+            font-size: 12px;
+            color: var(--gray-light);
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+        .modal-trust span {
+            color: var(--gold);
+            font-weight: 500;
         }
 
         /* 动画 */
@@ -798,27 +910,28 @@
         </div>
     </section>
 
-    <!-- CTA区域 -->
-    <section class="cta-section" id="contact">
-        <div class="cta-content fade-in">
-            <h2 class="cta-title">获取专属方案</h2>
-            <p class="cta-subtitle">告诉我们您的办公室面积、称呼、预算<br>48小时内出3D效果图 + 详细报价</p>
+    <!-- 弹窗表单 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 class="modal-title">获取专属方案</h2>
+            <p class="modal-subtitle">告诉我们您的办公室面积、称呼、预算<br>48小时内出3D效果图 + 详细报价</p>
             
-            <form class="cta-form" onsubmit="event.preventDefault(); alert('感谢您的预约，我们将尽快与您联系！');">
+            <form class="modal-form" id="bookingForm">
                 <input type="text" placeholder="您的称呼" required>
                 <input type="tel" placeholder="联系电话" required>
                 <input type="text" placeholder="办公室面积 / 预算范围">
                 <button type="submit" class="btn-primary">预约品鉴</button>
             </form>
 
-            <div class="cta-trust">
+            <div class="modal-trust">
                 <p>已服务 <span>2,847</span> 位企业家 · 平均节省 <span>62%</span> 预算</p>
             </div>
         </div>
-    </section>
+    </div>
 
     <!-- 底部固定CTA -->
-    <a href="#contact" class="floating-cta">预约品鉴</a>
+    <button class="floating-cta" id="openModal">预约品鉴</button>
 
     <script>
         // Hero轮播
@@ -838,6 +951,40 @@
         }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 弹窗控制
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openModalBtn = document.getElementById('openModal');
+        const closeModalBtn = document.getElementById('modalClose');
+        const bookingForm = document.getElementById('bookingForm');
+
+        function openModal() {
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => modalOverlay.classList.add('active'), 10);
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            setTimeout(() => {
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('感谢您的预约，我们将尽快与您联系！');
+            closeModal();
+            bookingForm.reset();
+        });
     </script>
 </body>
 </html>
