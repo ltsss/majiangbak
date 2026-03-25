@@ -157,7 +157,9 @@
         .floating-cta.visible { transform: translateY(0); }
         @media (max-width: 1024px) { .brand-container, .product-item, .testimonial-item { grid-template-columns: 1fr; gap: 60px; } .product-item:nth-child(even), .testimonial-item:nth-child(even) { direction: ltr; grid-template-columns: 1fr; } .process-steps { flex-direction: column; gap: 40px; } .process-steps::before { display: none; } .process-step { padding: 30px; border: 1px solid var(--gray-dark); } }
         @media (max-width: 768px) { .brand-logo { top: 24px; left: 24px; } .brand-logo img { height: 32px; } .brand-logo-text { font-size: 20px; letter-spacing: 4px; } .hero-title { letter-spacing: 8px; } .brand-container, .product-item, .testimonial-item, .process-container, .testimonials { padding: 0 24px; } .floating-cta { font-size: 14px; padding: 20px; letter-spacing: 4px; } .product-info h3 { font-size: 32px; letter-spacing: 6px; } }
-        .fade-in { opacity: 0; transform: translateY(60px); transition: all 1s ease; }
+        .fade-in { opacity: 1; transform: translateY(0); transition: all 1s ease; }
+        .fade-in.animate { opacity: 0; transform: translateY(60px); }
+        .fade-in.animate.visible { opacity: 1; transform: translateY(0); }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
     </style>
 </head>
