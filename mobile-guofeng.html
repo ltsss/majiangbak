@@ -265,18 +265,20 @@
             object-fit: cover;
             display: block; 
         }
-        .product-tag-corner { 
-            position: absolute; 
-            top: 16px; 
-            left: 0; 
-            background: var(--cinnabar); 
-            color: var(--paper); 
-            padding: 8px 16px; 
-            font-size: 10px; 
-            font-weight: 600; 
-            letter-spacing: 2px; 
-            text-transform: uppercase; 
-            z-index: 10; 
+        .product-tag-corner {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            background: linear-gradient(135deg, var(--jade) 0%, var(--jade-dark) 100%);
+            color: var(--paper);
+            padding: 10px 20px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 10;
+            border-radius: 20px 0 0 20px;
+            box-shadow: -4px 4px 15px rgba(107,142,125,0.3);
         }
         .product-info { 
             padding: 20px; 
@@ -627,8 +629,8 @@
             border-radius: 4px;
         }
         .modal-close:hover {
-            border-color: var(--cinnabar);
-            color: var(--cinnabar);
+            border-color: var(--jade);
+            color: var(--jade);
         }
         .modal-title {
             font-family: 'Noto Serif SC', serif;
@@ -664,8 +666,8 @@
         }
         .modal-form input:focus {
             outline: none;
-            border-color: var(--cinnabar);
-            background: rgba(201,164,92,0.05);
+            border-color: var(--jade);
+            background: rgba(107,142,125,0.05);
         }
         .modal-form input::placeholder {
             color: #999;
@@ -681,7 +683,7 @@
             font-weight: 300;
         }
         .modal-trust span {
-            color: var(--cinnabar);
+            color: var(--jade);
             font-weight: 500;
         }
 
@@ -713,8 +715,8 @@
         }
         .form-select:focus {
             outline: none;
-            border-color: var(--cinnabar);
-            background-color: rgba(201,164,92,0.05);
+            border-color: var(--jade);
+            background-color: rgba(107,142,125,0.05);
         }
         .form-select option {
             background: var(--paper);
@@ -741,8 +743,8 @@
             border-radius: 4px;
         }
         .modal-back:hover {
-            border-color: var(--cinnabar);
-            color: var(--cinnabar);
+            border-color: var(--jade);
+            color: var(--jade);
         }
 
         /* 预计价格显示 */
@@ -766,7 +768,7 @@
             font-family: 'Noto Serif SC', serif;
             font-size: 24px;
             font-weight: 300;
-            color: var(--cinnabar);
+            color: var(--jade);
             letter-spacing: 1px;
         }
         .price-value.empty {
