@@ -351,6 +351,9 @@
                 <a class="nav-item" data-page="unassigned">
                     <i>🎯</i> 待分配客户
                 </a>
+                <a class="nav-item" data-page="visitors">
+                    <i>👤</i> 访客追踪
+                </a>
             </nav>
         </aside>
 
@@ -499,6 +502,81 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 访客追踪 -->
+            <div id="visitorsPage" class="hidden">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>今日访客(UV)</h3>
+                        <div class="stat-value" id="todayUV">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>今日浏览(PV)</h3>
+                        <div class="stat-value" id="todayPV">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>平均停留时长</h3>
+                        <div class="stat-value" id="avgDuration">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>移动端占比</h3>
+                        <div class="stat-value" id="mobileRatio">-</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>访客列表</h3>
+                        <div class="filter-bar" style="margin:0;">
+                            <input type="date" id="visitorDateFrom" placeholder="开始日期">
+                            <input type="date" id="visitorDateTo" placeholder="结束日期">
+                            <button class="action-btn primary" onclick="loadVisitors()">查询</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>访客ID</th>
+                                    <th>设备类型</th>
+                                    <th>设备型号</th>
+                                    <th>操作系统</th>
+                                    <th>浏览器</th>
+                                    <th>IP地址</th>
+                                    <th>地区</th>
+                                    <th>访问次数</th>
+                                    <th>最后访问</th>
+                                </tr>
+                            </thead>
+                            <tbody id="visitorsTable">
+                                <tr><td colspan="9" class="loading">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="pagination" id="visitorsPagination"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>设备分布 TOP10</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>排名</th>
+                                    <th>设备型号</th>
+                                    <th>访问次数</th>
+                                    <th>占比</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deviceStatsTable">
+                                <tr><td colspan="4" class="loading">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -583,7 +661,8 @@
                 dashboard: '仪表盘',
                 bookings: '预约管理',
                 sales: '销售管理',
-                unassigned: '待分配客户'
+                unassigned: '待分配客户',
+                visitors: '访客追踪'
             };
             document.getElementById('pageTitle').textContent = titles[page];
 
@@ -591,6 +670,7 @@
             if (page === 'bookings') loadBookings();
             if (page === 'sales') loadSales();
             if (page === 'unassigned') loadUnassigned();
+            if (page === 'visitors') loadVisitors();
         }
 
         // 加载仪表盘
@@ -757,6 +837,99 @@
             div.textContent = msg;
             document.body.appendChild(div);
             setTimeout(() => div.remove(), 3000);
+        }
+
+        // 加载访客数据
+        async function loadVisitors(page = 1) {
+            const dateFrom = document.getElementById('visitorDateFrom').value;
+            const dateTo = document.getElementById('visitorDateTo').value;
+            
+            try {
+                // 加载统计
+                let statsUrl = `${API_BASE}/logs/stats`;
+                if (dateFrom) statsUrl += `?date_from=${dateFrom}&date_to=${dateTo}`;
+                
+                const statsRes = await fetch(statsUrl, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const statsData = await statsRes.json();
+
+                if (statsData.success) {
+                    document.getElementById('todayUV').textContent = statsData.data.uv || 0;
+                    document.getElementById('todayPV').textContent = statsData.data.pv || 0;
+                    document.getElementById('avgDuration').textContent = formatDuration(statsData.data.avg_duration);
+                    
+                    const mobileCount = statsData.data.device_distribution?.find(d => d.device_type === 'mobile')?.count || 0;
+                    const total = statsData.data.uv || 1;
+                    document.getElementById('mobileRatio').textContent = Math.round(mobileCount / total * 100) + '%';
+
+                    // 设备分布
+                    const deviceTbody = document.getElementById('deviceStatsTable');
+                    const topDevices = statsData.data.top_devices || [];
+                    const totalDevices = topDevices.reduce((sum, d) => sum + d.count, 0);
+                    deviceTbody.innerHTML = topDevices.map((d, i) => `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${d.device_model || '未知设备'}</td>
+                            <td>${d.count}</td>
+                            <td>${Math.round(d.count / totalDevices * 100)}%</td>
+                        </tr>
+                    `).join('') || '<tr><td colspan="4" style="text-align:center;color:#999;">暂无数据</td></tr>';
+                }
+
+                // 加载访客列表
+                let listUrl = `${API_BASE}/logs?page=${page}&limit=20`;
+                if (dateFrom) listUrl += `&date_from=${dateFrom}&date_to=${dateTo}`;
+                
+                const listRes = await fetch(listUrl, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const listData = await listRes.json();
+
+                if (listData.success) {
+                    const tbody = document.getElementById('visitorsTable');
+                    tbody.innerHTML = listData.data.map(v => `
+                        <tr>
+                            <td>${v.visitor_id?.substring(0, 16) || '-'}</td>
+                            <td>${v.device_type || '-'}</td>
+                            <td>${v.device_model || '-'}</td>
+                            <td>${v.os || '-'}</td>
+                            <td>${v.browser || '-'}</td>
+                            <td>${v.ip_address || '-'}</td>
+                            <td>${getLocationFromIP(v.ip_address)}</td>
+                            <td>-</td>
+                            <td>${formatDate(v.created_at)}</td>
+                        </tr>
+                    `).join('') || '<tr><td colspan="9" style="text-align:center;color:#999;">暂无访客数据</td></tr>';
+
+                    renderPagination('visitorsPagination', listData.pagination, loadVisitors);
+                }
+            } catch (err) {
+                console.error('加载访客数据失败:', err);
+            }
+        }
+
+        // 格式化时长
+        function formatDuration(seconds) {
+            if (!seconds) return '0秒';
+            if (seconds < 60) return seconds + '秒';
+            if (seconds < 3600) return Math.floor(seconds / 60) + '分' + (seconds % 60) + '秒';
+            return Math.floor(seconds / 3600) + '小时' + Math.floor((seconds % 3600) / 60) + '分';
+        }
+
+        // 从IP获取地区（简化版，实际可接入IP库）
+        function getLocationFromIP(ip) {
+            if (!ip) return '-';
+            // 内网IP
+            if (ip.startsWith('192.168.') || ip.startsWith('10.') || ip.startsWith('172.')) {
+                return '内网';
+            }
+            // 本地回环
+            if (ip === '127.0.0.1' || ip === '::1') {
+                return '本地';
+            }
+            // 返回IP前段作为标识
+            return ip.split('.').slice(0, 2).join('.') + '.*';
         }
 
         // 占位函数
