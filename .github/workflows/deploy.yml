@@ -27,5 +27,13 @@ jobs:
         TARGET: "/opt/xiangmu/landing-page-1/"
         EXCLUDE: ".git/, .github/, .DS_Store, *.md, wujie-tea/"
         SCRIPT_AFTER: |
+          echo "🔧 修复文件权限..."
+          find /opt/xiangmu/landing-page-1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -exec chmod 644 {} \;
+          find /opt/xiangmu/landing-page-1/images -type f -exec chmod 644 {} \; 2>/dev/null || true
+          find /opt/xiangmu/landing-page-1 -type d -exec chmod 755 {} \;
+          echo "✅ 权限修复完成"
+          
+          echo "🔄 重载 Nginx..."
           nginx -t && systemctl reload nginx
+          
           echo "✅ Deployed at $(date)"
