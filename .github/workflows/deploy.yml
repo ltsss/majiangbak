@@ -16,9 +16,9 @@ jobs:
     - name: Setup SSH key
       run: |
         mkdir -p ~/.ssh
-        echo "$SSH_KEY" > ~/.ssh/deploy_key
+        printf '%s' "$SSH_KEY" > ~/.ssh/deploy_key
         chmod 600 ~/.ssh/deploy_key
-        echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null" > ~/.ssh/config
+        ssh-keyscan -H 43.159.199.196 >> ~/.ssh/known_hosts 2>/dev/null || true
       env:
         SSH_KEY: ${{ secrets.SSH_KEY }}
         
@@ -26,15 +26,19 @@ jobs:
       run: |
         rsync -avz --delete \
           --exclude='.git' --exclude='.github' --exclude='.DS_Store' \
-          -e "ssh -i ~/.ssh/deploy_key" \
+          -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
           ./ root@43.159.199.196:/opt/xiangmu/landing-page-1/
+      env:
+        SSH_KEY: ${{ secrets.SSH_KEY }}
         
     - name: Fix permissions and reload nginx
       run: |
-        ssh -i ~/.ssh/deploy_key root@43.159.199.196 "
+        ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no root@43.159.199.196 "
           find /opt/xiangmu/landing-page-1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -exec chmod 644 {} \;
           find /opt/xiangmu/landing-page-1/images -type f -exec chmod 644 {} \; 2>/dev/null || true
           find /opt/xiangmu/landing-page-1 -type d -exec chmod 755 {} \;
           nginx -t && systemctl reload nginx
           echo '✅ Deployed at \$(date)'
         "
+      env:
+        SSH_KEY: ${{ secrets.SSH_KEY }}
