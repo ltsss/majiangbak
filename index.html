@@ -358,11 +358,14 @@
             <h2 class="cta-title">获取您的专属方案</h2>
             <p class="cta-subtitle">告诉我们您的办公室面积、称呼、预算<br>48小时内出3D效果图 + 详细报价</p>
             
-            <form class="cta-form" onsubmit="event.preventDefault(); alert('感谢您的预约，我们将尽快与您联系！');">
-                <input type="text" placeholder="您的称呼" required>
-                <input type="tel" placeholder="联系电话" required>
-                <input type="text" placeholder="办公室面积 / 预算范围">
-                <button type="submit" class="btn-primary">预约品鉴</button>
+            <form class="cta-form" id="bookingForm">
+                <input type="text" id="customerName" placeholder="您的称呼" required>
+                <input type="tel" id="customerPhone" placeholder="联系电话" required>
+                <input type="text" id="productSeries" placeholder="产品系列" value="茶台定制" readonly style="display:none;">
+                <input type="text" id="productModel" placeholder="产品型号" value="高端定制" readonly style="display:none;">
+                <input type="text" id="marbleType" placeholder="大理石类型" value="待定" readonly style="display:none;">
+                <input type="text" id="budgetRange" placeholder="办公室面积 / 预算范围">
+                <button type="submit" class="btn-primary" id="submitBtn">预约品鉴</button>
             </form>
 
             <div class="cta-trust">
@@ -395,6 +398,47 @@
             const heroHeight = document.querySelector('.hero').offsetHeight;
             if (window.pageYOffset > heroHeight) floatingCta.classList.add('visible');
             else floatingCta.classList.remove('visible');
+        });
+
+        // 预约表单提交
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.textContent;
+            btn.textContent = '提交中...';
+            btn.disabled = true;
+
+            const data = {
+                customer_name: document.getElementById('customerName').value,
+                customer_phone: document.getElementById('customerPhone').value,
+                product_series: document.getElementById('productSeries').value,
+                product_model: document.getElementById('productModel').value,
+                marble_type: document.getElementById('marbleType').value,
+                estimated_price: document.getElementById('budgetRange').value,
+                page_url: window.location.href
+            };
+
+            try {
+                const response = await fetch('/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('预约提交成功，我们会尽快与您联系！');
+                    this.reset();
+                } else {
+                    alert(result.message || '提交失败，请稍后重试');
+                }
+            } catch (error) {
+                console.error('提交错误:', error);
+                alert('网络错误，请稍后重试');
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
         });
     </script>
 </body>
