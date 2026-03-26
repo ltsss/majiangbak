@@ -896,7 +896,7 @@
                             <td>${v.os || '-'}</td>
                             <td>${v.browser || '-'}</td>
                             <td>${v.ip_address || '-'}</td>
-                            <td>${getLocationFromIP(v.ip_address)}</td>
+                            <td>${formatLocation(v)}</td>
                             <td>-</td>
                             <td>${formatDate(v.created_at)}</td>
                         </tr>
@@ -917,19 +917,12 @@
             return Math.floor(seconds / 3600) + '小时' + Math.floor((seconds % 3600) / 60) + '分';
         }
 
-        // 从IP获取地区（简化版，实际可接入IP库）
-        function getLocationFromIP(ip) {
-            if (!ip) return '-';
-            // 内网IP
-            if (ip.startsWith('192.168.') || ip.startsWith('10.') || ip.startsWith('172.')) {
-                return '内网';
-            }
-            // 本地回环
-            if (ip === '127.0.0.1' || ip === '::1') {
-                return '本地';
-            }
-            // 返回IP前段作为标识
-            return ip.split('.').slice(0, 2).join('.') + '.*';
+        // 格式化地区显示
+        function formatLocation(v) {
+            if (!v || (!v.country && !v.region && !v.city)) return '-';
+            if (v.country === '本地' || v.country === '-') return v.country;
+            const parts = [v.country, v.region, v.city].filter(Boolean);
+            return parts.join(' ');
         }
 
         // 占位函数
