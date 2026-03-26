@@ -13,33 +13,16 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
-    - name: Setup SSH
-      run: |
-        mkdir -p ~/.ssh
-        echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/deploy_key
-        chmod 600 ~/.ssh/deploy_key
-        cat >> ~/.ssh/config << EOF
-        Host server
-          HostName ${{ secrets.SERVER_HOST }}
-          User ${{ secrets.SERVER_USER }}
-          IdentityFile ~/.ssh/deploy_key
-          StrictHostKeyChecking no
-        EOF
-        
-    - name: Deploy files via rsync
-      run: |
-        rsync -avz --delete \
-          --exclude='.git' \
-          --exclude='.github' \
-          --exclude='.DS_Store' \
-          --exclude='wujie-tea' \
-          --exclude='*.md' \
-          -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-          ./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:/opt/xiangmu/landing-page-1/
-        
-    - name: Reload Nginx
-      run: |
-        ssh -i ~/.ssh/deploy_key \
-          -o StrictHostKeyChecking=no \
-          ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} \
-          "nginx -t && systemctl reload nginx && echo '✅ Deployed at \$(date)'"
+    - name: Deploy to server
+      uses: easingthemes/ssh-deploy@main
+      env:
+        SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        REMOTE_HOST: ${{ secrets.SERVER_HOST }}
+        REMOTE_USER: ${{ secrets.SERVER_USER }}
+        REMOTE_PORT: "22"
+        SOURCE: "./"
+        TARGET: "/opt/xiangmu/landing-page-1/"
+        EXCLUDE: ".git/, .github/, .DS_Store, *.md, wujie-tea/"
+        SCRIPT_AFTER: |
+          nginx -t && systemctl reload nginx
+          echo "✅ Deployed at $(date)"
