@@ -13,25 +13,28 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
+    - name: Setup SSH key
+      run: |
+        mkdir -p ~/.ssh
+        echo "$SSH_KEY" > ~/.ssh/deploy_key
+        chmod 600 ~/.ssh/deploy_key
+        echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null" > ~/.ssh/config
+      env:
+        SSH_KEY: ${{ secrets.SSH_KEY }}
+        
     - name: Copy files to server
-      uses: appleboy/scp-action@v0.1.7
-      with:
-        host: 43.159.199.196
-        username: root
-        key: ${{ secrets.SSH_KEY }}
-        source: "."
-        target: "/opt/xiangmu/landing-page-1"
-        strip_components: 0
+      run: |
+        rsync -avz --delete \
+          --exclude='.git' --exclude='.github' --exclude='.DS_Store' \
+          -e "ssh -i ~/.ssh/deploy_key" \
+          ./ root@43.159.199.196:/opt/xiangmu/landing-page-1/
         
     - name: Fix permissions and reload nginx
-      uses: appleboy/ssh-action@v1.0.0
-      with:
-        host: 43.159.199.196
-        username: root
-        key: ${{ secrets.SSH_KEY }}
-        script: |
+      run: |
+        ssh -i ~/.ssh/deploy_key root@43.159.199.196 "
           find /opt/xiangmu/landing-page-1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -exec chmod 644 {} \;
           find /opt/xiangmu/landing-page-1/images -type f -exec chmod 644 {} \; 2>/dev/null || true
           find /opt/xiangmu/landing-page-1 -type d -exec chmod 755 {} \;
           nginx -t && systemctl reload nginx
-          echo "✅ Deployed at $(date)"
+          echo '✅ Deployed at \$(date)'
+        "
