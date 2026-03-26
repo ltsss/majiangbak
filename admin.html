@@ -582,7 +582,8 @@
                 const res = await fetch(`${API_BASE}/auth/users`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const data = await res.json();
                 if (data.success) {
-                    usersCache = data.data; // 缓存用户数据
+                    usersCache = data.data || []; // 缓存用户数据
+                    console.log('加载用户列表:', usersCache); // 调试
                     const tbody = document.getElementById('usersTable');
                     tbody.innerHTML = data.data.map(u => `<tr><td>${u.id}</td><td>${u.username}</td><td>${u.name || '-'}</td><td><span class="tag tag-${u.role}">${u.role === 'admin' ? '管理员' : '销售'}</span></td><td>${u.phone || '-'}</td><td>${u.is_active ? '正常' : '禁用'}</td><td>${formatDate(u.created_at)}</td><td><button class="btn-sm" onclick="editUser(${u.id})">编辑</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:#999;">暂无用户</td></tr>';
                 }
@@ -601,9 +602,15 @@
             document.getElementById('modalPassword').required = passwordRequired;
             document.getElementById('modalPasswordConfirm').required = passwordRequired;
 
+            // 设置用户名字段是否可编辑
+            document.getElementById('modalUsername').readOnly = isEdit;
+            document.getElementById('modalUsername').style.background = isEdit ? '#f5f5f5' : 'white';
+
             if (!isEdit) {
                 document.getElementById('userForm').reset();
                 document.getElementById('userId').value = '';
+                document.getElementById('modalUsername').readOnly = false;
+                document.getElementById('modalUsername').style.background = 'white';
             }
         }
 
@@ -658,6 +665,8 @@
                     const updateData = { name, role, phone, email, is_active: isActive };
                     if (password) updateData.password = password;
 
+                    console.log('更新用户:', userId, updateData); // 调试日志
+
                     res = await fetch(`${API_BASE}/auth/users/${userId}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
@@ -693,7 +702,8 @@
 
         // 编辑用户
         function editUser(id) {
-            const user = usersCache.find(u => u.id === id);
+            console.log('编辑用户ID:', id, '缓存数据:', usersCache); // 调试
+            const user = usersCache.find(u => u.id == id); // 用 == 避免类型问题
             if (!user) {
                 showToast('用户数据未找到', 'error');
                 return;
@@ -701,12 +711,12 @@
             openUserModal(true);
             // 填充表单数据
             document.getElementById('userId').value = user.id;
-            document.getElementById('modalUsername').value = user.username;
+            document.getElementById('modalUsername').value = user.username || '';
             document.getElementById('modalName').value = user.name || '';
             document.getElementById('modalRole').value = user.role || '';
             document.getElementById('modalPhone').value = user.phone || '';
             document.getElementById('modalEmail').value = user.email || '';
-            document.getElementById('modalStatus').value = user.is_active ? '1' : '0';
+            document.getElementById('modalStatus').value = user.is_active === false ? '0' : '1';
             // 清空密码字段
             document.getElementById('modalPassword').value = '';
             document.getElementById('modalPasswordConfirm').value = '';
