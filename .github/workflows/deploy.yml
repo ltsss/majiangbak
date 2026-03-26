@@ -13,11 +13,24 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
+    - name: Debug - Check secrets
+      run: |
+        echo "Checking if SSH_KEY_BASE64 is set..."
+        if [ -z "${{ secrets.SSH_KEY_BASE64 }}" ]; then
+          echo "❌ SSH_KEY_BASE64 is empty!"
+          exit 1
+        else
+          echo "✅ SSH_KEY_BASE64 is set"
+          echo "Length: $(echo '${{ secrets.SSH_KEY_BASE64 }}' | wc -c)"
+        fi
+        
     - name: Setup SSH key
       run: |
         mkdir -p ~/.ssh
         echo "${{ secrets.SSH_KEY_BASE64 }}" | base64 -d > ~/.ssh/deploy_key
         chmod 600 ~/.ssh/deploy_key
+        echo "Key file size: $(wc -c < ~/.ssh/deploy_key)"
+        head -1 ~/.ssh/deploy_key
         ssh-keyscan -H 43.159.199.196 >> ~/.ssh/known_hosts 2>/dev/null || true
         
     - name: Copy files to server
