@@ -16,11 +16,11 @@ jobs:
     - name: Setup SSH key
       run: |
         mkdir -p ~/.ssh
-        printf '%s' "$SSH_KEY" > ~/.ssh/deploy_key
+        echo "$SSH_KEY_BASE64" | base64 -d > ~/.ssh/deploy_key
         chmod 600 ~/.ssh/deploy_key
         ssh-keyscan -H 43.159.199.196 >> ~/.ssh/known_hosts 2>/dev/null || true
       env:
-        SSH_KEY: ${{ secrets.SSH_KEY }}
+        SSH_KEY_BASE64: ${{ secrets.SSH_KEY_BASE64 }}
         
     - name: Copy files to server
       run: |
@@ -29,7 +29,7 @@ jobs:
           -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
           ./ root@43.159.199.196:/opt/xiangmu/landing-page-1/
       env:
-        SSH_KEY: ${{ secrets.SSH_KEY }}
+        SSH_KEY_BASE64: ${{ secrets.SSH_KEY_BASE64 }}
         
     - name: Fix permissions and reload nginx
       run: |
@@ -41,4 +41,4 @@ jobs:
           echo '✅ Deployed at \$(date)'
         "
       env:
-        SSH_KEY: ${{ secrets.SSH_KEY }}
+        SSH_KEY_BASE64: ${{ secrets.SSH_KEY_BASE64 }}
