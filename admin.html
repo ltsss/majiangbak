@@ -452,6 +452,7 @@
         let token = localStorage.getItem('token');
         let currentUser = null;
         let isAdmin = false;
+        let usersCache = []; // 缓存用户数据
 
         if (token) {
             const payload = JSON.parse(atob(token.split('.')[1]));
