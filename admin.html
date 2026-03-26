@@ -366,6 +366,9 @@
             </div>
         </main>
     </div>
+            </div>
+        </main>
+    </div>
 
     <!-- 创建/编辑账号模态框 -->
     <div class="modal-overlay" id="userModal">
@@ -579,8 +582,9 @@
                 const res = await fetch(`${API_BASE}/auth/users`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const data = await res.json();
                 if (data.success) {
+                    usersCache = data.data; // 缓存用户数据
                     const tbody = document.getElementById('usersTable');
-                    tbody.innerHTML = data.data.map(u => `<tr><td>${u.id}</td><td>${u.username}</td><td>${u.name}</td><td>${u.role === 'admin' ? '管理员' : '销售'}</td><td>${u.phone || '-'}</td><td>${u.is_active ? '正常' : '禁用'}</td><td>${formatDate(u.created_at)}</td><td><button class="btn-sm" onclick="editUser(${u.id})">编辑</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:#999;">暂无用户</td></tr>';
+                    tbody.innerHTML = data.data.map(u => `<tr><td>${u.id}</td><td>${u.username}</td><td>${u.name || '-'}</td><td><span class="tag tag-${u.role}">${u.role === 'admin' ? '管理员' : '销售'}</span></td><td>${u.phone || '-'}</td><td>${u.is_active ? '正常' : '禁用'}</td><td>${formatDate(u.created_at)}</td><td><button class="btn-sm" onclick="editUser(${u.id})">编辑</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:#999;">暂无用户</td></tr>';
                 }
             } catch (err) { console.error('加载用户失败:', err); }
         }
@@ -589,6 +593,14 @@
         function openUserModal(isEdit = false) {
             document.getElementById('userModal').classList.add('show');
             document.getElementById('modalTitle').textContent = isEdit ? '编辑账号' : '新建账号';
+
+            // 设置密码字段的必填状态
+            const passwordRequired = !isEdit;
+            document.getElementById('passwordLabel').textContent = passwordRequired ? '*': '';
+            document.getElementById('passwordConfirmLabel').textContent = passwordRequired ? '*': '';
+            document.getElementById('modalPassword').required = passwordRequired;
+            document.getElementById('modalPasswordConfirm').required = passwordRequired;
+
             if (!isEdit) {
                 document.getElementById('userForm').reset();
                 document.getElementById('userId').value = '';
@@ -602,6 +614,9 @@
 
         // 保存用户
         async function saveUser() {
+            const userId = document.getElementById('userId').value;
+            const isEdit = !!userId;
+
             const username = document.getElementById('modalUsername').value.trim();
             const name = document.getElementById('modalName').value.trim();
             const password = document.getElementById('modalPassword').value;
@@ -609,9 +624,10 @@
             const role = document.getElementById('modalRole').value;
             const phone = document.getElementById('modalPhone').value.trim();
             const email = document.getElementById('modalEmail').value.trim();
+            const isActive = document.getElementById('modalStatus').value === '1';
 
             // 验证
-            if (!username || !name || !password || !role) {
+            if (!username || !name || !role) {
                 showToast('请填写必填项', 'error');
                 return;
             }
@@ -619,38 +635,81 @@
                 showToast('用户名长度应为3-20位', 'error');
                 return;
             }
-            if (password.length < 6) {
+
+            // 新建时密码必填，编辑时密码可选
+            if (!isEdit && !password) {
+                showToast('请输入密码', 'error');
+                return;
+            }
+            if (password && password.length < 6) {
                 showToast('密码至少6位', 'error');
                 return;
             }
-            if (password !== passwordConfirm) {
+            if (password && password !== passwordConfirm) {
                 showToast('两次密码输入不一致', 'error');
                 return;
             }
 
-            const userData = { username, password, name, role, phone, email };
-
             try {
-                const res = await fetch(`${API_BASE}/auth/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify(userData)
-                });
-                const data = await res.json();
-                if (data.success) {
-                    showToast('账号创建成功', 'success');
-                    closeUserModal();
-                    loadUsers();
+                let res, data;
+
+                if (isEdit) {
+                    // 编辑用户
+                    const updateData = { name, role, phone, email, is_active: isActive };
+                    if (password) updateData.password = password;
+
+                    res = await fetch(`${API_BASE}/auth/users/${userId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify(updateData)
+                    });
+                    data = await res.json();
+                    if (data.success) {
+                        showToast('账号更新成功', 'success');
+                        closeUserModal();
+                        loadUsers();
+                    } else {
+                        showToast(data.message || '更新失败', 'error');
+                    }
                 } else {
-                    showToast(data.message || '创建失败', 'error');
+                    // 新建用户
+                    const userData = { username, password, name, role, phone, email };
+                    res = await fetch(`${API_BASE}/auth/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify(userData)
+                    });
+                    data = await res.json();
+                    if (data.success) {
+                        showToast('账号创建成功', 'success');
+                        closeUserModal();
+                        loadUsers();
+                    } else {
+                        showToast(data.message || '创建失败', 'error');
+                    }
                 }
             } catch (err) { showToast('网络错误', 'error'); }
         }
 
         // 编辑用户
         function editUser(id) {
-            // 加载用户数据并填充表单
+            const user = usersCache.find(u => u.id === id);
+            if (!user) {
+                showToast('用户数据未找到', 'error');
+                return;
+            }
             openUserModal(true);
+            // 填充表单数据
+            document.getElementById('userId').value = user.id;
+            document.getElementById('modalUsername').value = user.username;
+            document.getElementById('modalName').value = user.name || '';
+            document.getElementById('modalRole').value = user.role || '';
+            document.getElementById('modalPhone').value = user.phone || '';
+            document.getElementById('modalEmail').value = user.email || '';
+            document.getElementById('modalStatus').value = user.is_active ? '1' : '0';
+            // 清空密码字段
+            document.getElementById('modalPassword').value = '';
+            document.getElementById('modalPasswordConfirm').value = '';
         }
 
         // 点击遮罩关闭
