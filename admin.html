@@ -163,12 +163,13 @@
                 <h2>無界茶台</h2>
                 <p>高端茶空间定制</p>
             </div>
-            <nav class="nav-menu">
+            <nav class="nav-menu" id="navMenu">
                 <a class="nav-item active" data-page="dashboard"><span class="icon">📊</span> 首页仪表盘</a>
                 <a class="nav-item" data-page="customers"><span class="icon">👥</span> 客户管理</a>
-                <a class="nav-item" data-page="unassigned"><span class="icon">🎯</span> 待分配客户</a>
-                <a class="nav-item" data-page="sales"><span class="icon">💼</span> 销售团队</a>
-                <a class="nav-item" data-page="visitors"><span class="icon">👤</span> 访客追踪</a>
+                <a class="nav-item admin-only" data-page="unassigned"><span class="icon">🎯</span> 待分配客户</a>
+                <a class="nav-item admin-only" data-page="sales"><span class="icon">💼</span> 销售团队</a>
+                <a class="nav-item admin-only" data-page="visitors"><span class="icon">👤</span> 访客追踪</a>
+                <a class="nav-item admin-only" data-page="users"><span class="icon">⚙️</span> 账号管理</a>
             </nav>
             <div class="sidebar-footer">
                 <div class="user-info">
@@ -288,6 +289,35 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="usersPage" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">账号管理</h3>
+                            <button class="btn-primary-sm" onclick="showRegisterModal()">+ 新建账号</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead><tr><th>ID</th><th>用户名</th><th>姓名</th><th>角色</th><th>电话</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead>
+                                    <tbody id="usersTable"><tr><td colspan="8" class="loading">加载中...</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">访客列表</h3></div>
+                        <div class="card-body">
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead><tr><th>访客ID</th><th>设备</th><th>型号</th><th>系统</th><th>浏览器</th><th>IP地址</th><th>地区</th><th>访问时间</th></tr></thead>
+                                    <tbody id="visitorsTable"><tr><td colspan="8" class="loading">加载中...</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
@@ -295,8 +325,17 @@
     <script>
         const API_BASE = '/api';
         let token = localStorage.getItem('token');
+        let currentUser = null;
+        let isAdmin = false;
 
-        if (token) { showAdmin(); loadDashboard(); }
+        if (token) {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            currentUser = payload;
+            isAdmin = payload.role === 'admin';
+            showAdmin();
+            setupPermissions();
+            loadDashboard();
+        }
 
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -310,7 +349,9 @@
                 const data = await res.json();
                 if (data.success) {
                     token = data.data.token; localStorage.setItem('token', token);
-                    showAdmin(); loadDashboard(); showToast('登录成功', 'success');
+                    currentUser = data.data.user;
+                    isAdmin = currentUser.role === 'admin';
+                    showAdmin(); setupPermissions(); loadDashboard(); showToast('登录成功', 'success');
                 } else { showToast(data.message || '登录失败', 'error'); }
             } catch (err) { showToast('网络错误', 'error'); }
             finally { btn.disabled = false; btn.textContent = '登录'; }
@@ -318,7 +359,22 @@
 
         function showAdmin() { document.getElementById('loginPage').classList.add('hidden'); document.getElementById('adminLayout').style.display = 'block'; }
         function logout() { localStorage.removeItem('token'); token = null; location.reload(); }
-        function refreshData() { const page = document.querySelector('.nav-item.active').dataset.page; if (page === 'dashboard') loadDashboard(); if (page === 'customers') loadCustomers(); if (page === 'unassigned') loadUnassigned(); if (page === 'sales') loadSales(); if (page === 'visitors') loadVisitors(); }
+        function refreshData() { const page = document.querySelector('.nav-item.active').dataset.page; if (page === 'dashboard') loadDashboard(); if (page === 'customers') loadCustomers(); if (page === 'unassigned') loadUnassigned(); if (page === 'sales') loadSales(); if (page === 'visitors') loadVisitors(); if (page === 'users') loadUsers(); }
+
+        // 设置权限
+        function setupPermissions() {
+            if (!isAdmin) {
+                // 隐藏管理员专属菜单
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+                // 隐藏销售排行（销售看不到）
+                document.getElementById('salesRanking').parentElement.style.display = 'none';
+            }
+            // 更新用户信息
+            if (currentUser) {
+                document.getElementById('currentUserName').textContent = currentUser.name || currentUser.username;
+                document.querySelector('.user-avatar').textContent = (currentUser.name || currentUser.username)?.[0] || '用';
+            }
+        }
 
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', () => { document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active')); item.classList.add('active'); showPage(item.dataset.page); });
@@ -326,9 +382,9 @@
 
         function showPage(page) {
             document.querySelectorAll('[id$="Page"]').forEach(p => p.classList.add('hidden')); document.getElementById(page + 'Page').classList.remove('hidden');
-            const titles = { dashboard: '首页仪表盘', customers: '客户管理', unassigned: '待分配客户', sales: '销售团队', visitors: '访客追踪' };
+            const titles = { dashboard: '首页仪表盘', customers: '客户管理', unassigned: '待分配客户', sales: '销售团队', visitors: '访客追踪', users: '账号管理' };
             document.getElementById('pageTitle').textContent = titles[page];
-            if (page === 'dashboard') loadDashboard(); if (page === 'customers') loadCustomers(); if (page === 'unassigned') loadUnassigned(); if (page === 'sales') loadSales(); if (page === 'visitors') loadVisitors();
+            if (page === 'dashboard') loadDashboard(); if (page === 'customers') loadCustomers(); if (page === 'unassigned') loadUnassigned(); if (page === 'sales') loadSales(); if (page === 'visitors') loadVisitors(); if (page === 'users') loadUsers();
         }
 
         async function loadDashboard() {
@@ -397,6 +453,51 @@
                 }
             } catch (err) { console.error('加载访客失败:', err); }
         }
+
+        // 加载用户列表（管理员）
+        async function loadUsers() {
+            try {
+                const res = await fetch(`${API_BASE}/auth/users`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success) {
+                    const tbody = document.getElementById('usersTable');
+                    tbody.innerHTML = data.data.map(u => `<tr><td>${u.id}</td><td>${u.username}</td><td>${u.name}</td><td>${u.role === 'admin' ? '管理员' : '销售'}</td><td>${u.phone || '-'}</td><td>${u.is_active ? '正常' : '禁用'}</td><td>${formatDate(u.created_at)}</td><td><button class="btn-sm" onclick="editUser(${u.id})">编辑</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:#999;">暂无用户</td></tr>';
+                }
+            } catch (err) { console.error('加载用户失败:', err); }
+        }
+
+        // 显示注册弹窗
+        function showRegisterModal() {
+            const username = prompt('请输入用户名（3-20位）：');
+            if (!username) return;
+            const password = prompt('请输入密码（至少6位）：');
+            if (!password) return;
+            const name = prompt('请输入姓名：');
+            if (!name) return;
+            const role = confirm('是否设为管理员？\n确定=管理员，取消=销售') ? 'admin' : 'sales';
+
+            registerUser({ username, password, name, role });
+        }
+
+        // 注册用户
+        async function registerUser(userData) {
+            try {
+                const res = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(userData)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('账号创建成功', 'success');
+                    loadUsers();
+                } else {
+                    showToast(data.message || '创建失败', 'error');
+                }
+            } catch (err) { showToast('网络错误', 'error'); }
+        }
+
+        function editUser(id) { alert('编辑用户 ' + id); }
 
         function statusText(status) { const map = { pending: '待跟进', contacted: '已联系', quoted: '已报价', closed: '已成交' }; return map[status] || status; }
         function formatDate(date) { return new Date(date).toLocaleString('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
