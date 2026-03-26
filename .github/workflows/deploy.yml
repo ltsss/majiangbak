@@ -36,3 +36,28 @@ jobs:
           nginx -t && systemctl reload nginx
           echo '✅ Deployed at \$(date)'
         "
+        
+    - name: Send WhatsApp notification
+      if: success()
+      run: |
+        COMMIT_MSG=$(git log -1 --pretty=%B)
+        COMMIT_AUTHOR=$(git log -1 --pretty=%an)
+        COMMIT_SHA=$(git log -1 --pretty=%h)
+        
+        MESSAGE="🚀 無界茶台部署成功！
+
+📦 提交: $COMMIT_MSG
+👤 作者: $COMMIT_AUTHOR
+🔖 版本: $COMMIT_SHA
+🌐 链接: https://www.wujietest.com
+⏰ 时间: $(date '+%Y-%m-%d %H:%M:%S')
+
+✅ 所有文件已更新，网站正常运行"
+
+        # 发送 Webhook 通知
+        curl -s -X POST \
+          -H "Content-Type: application/json" \
+          -d "{\"type\":\"wujie-deploy\",\"message\":\"$MESSAGE\"}" \
+          "${{ secrets.WEBHOOK_URL }}" || echo "Webhook 通知发送失败"
+      env:
+        WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
