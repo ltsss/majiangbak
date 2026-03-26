@@ -132,8 +132,65 @@
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
         .toast.success { background: var(--success); }
         .toast.error { background: var(--error); }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); display: none; align-items: center;
+            justify-content: center; z-index: 1000;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: white; border-radius: 16px; width: 100%;
+            max-width: 480px; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.3); animation: modalSlide 0.3s ease;
+        }
+        @keyframes modalSlide {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            padding: 24px 24px 0; display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-title { font-size: 20px; font-weight: 500; }
+        .modal-close {
+            width: 32px; height: 32px; border-radius: 50%; border: none;
+            background: var(--gray); cursor: pointer; font-size: 18px; color: var(--text-light);
+        }
+        .modal-close:hover { background: var(--border); }
+        .modal-body { padding: 24px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group-modal { margin-bottom: 20px; }
+        .form-group-modal label {
+            display: block; margin-bottom: 8px; font-size: 14px; color: var(--text);
+            font-weight: 500;
+        }
+        .form-group-modal input,
+        .form-group-modal select {
+            width: 100%; padding: 12px 16px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 15px; transition: all 0.3s;
+        }
+        .form-group-modal input:focus,
+        .form-group-modal select:focus {
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(201,164,92,0.1);
+        }
+        .form-hint { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+        .modal-footer {
+            padding: 0 24px 24px; display: flex; justify-content: flex-end; gap: 12px;
+        }
+        .btn-modal-primary {
+            padding: 12px 24px; background: var(--primary); color: white; border: none;
+            border-radius: 8px; cursor: pointer; font-size: 15px; transition: all 0.3s;
+        }
+        .btn-modal-primary:hover { background: var(--primary-dark); }
+        .btn-modal-secondary {
+            padding: 12px 24px; background: white; color: var(--text); border: 1px solid var(--border);
+            border-radius: 8px; cursor: pointer; font-size: 15px; transition: all 0.3s;
+        }
+        .btn-modal-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
         @media (max-width: 1200px) { .stats-row { grid-template-columns: repeat(2, 1fr); } .two-col { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) { .sidebar { width: 200px; } .main-content { margin-left: 200px; } .stats-row { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .sidebar { width: 200px; } .main-content { margin-left: 200px; } .stats-row { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -294,7 +351,7 @@
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">账号管理</h3>
-                            <button class="btn-primary-sm" onclick="showRegisterModal()">+ 新建账号</button>
+                            <button class="btn-primary-sm" onclick="openUserModal()">+ 新建账号</button>
                         </div>
                         <div class="card-body">
                             <div class="table-wrap">
@@ -306,6 +363,68 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 创建/编辑账号模态框 -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">新建账号</h3>
+                <button class="modal-close" onclick="closeUserModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <input type="hidden" id="userId">
+                    <div class="form-row">
+                        <div class="form-group-modal">
+                            <label>用户名 *</label>
+                            <input type="text" id="modalUsername" placeholder="请输入用户名" required>
+                            <div class="form-hint">3-20位字母数字</div>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>姓名 *</label>
+                            <input type="text" id="modalName" placeholder="请输入姓名" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-modal">
+                            <label>密码 *</label>
+                            <input type="password" id="modalPassword" placeholder="请输入密码" required>
+                            <div class="form-hint">至少6位字符</div>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>确认密码 *</label>
+                            <input type="password" id="modalPasswordConfirm" placeholder="请再次输入密码" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-modal">
+                            <label>角色 *</label>
+                            <select id="modalRole" required>
+                                <option value="">请选择角色</option>
+                                <option value="admin">管理员</option>
+                                <option value="sales">销售</option>
+                            </select>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>手机号</label>
+                            <input type="tel" id="modalPhone" placeholder="请输入手机号">
+                        </div>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>邮箱</label>
+                        <input type="email" id="modalEmail" placeholder="请输入邮箱">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-secondary" onclick="closeUserModal()">取消</button>
+                <button class="btn-modal-primary" onclick="saveUser()">保存</button>
+            </div>
+        </div>
+    </div>
                     <div class="card">
                         <div class="card-header"><h3 class="card-title">访客列表</h3></div>
                         <div class="card-body">
@@ -466,21 +585,51 @@
             } catch (err) { console.error('加载用户失败:', err); }
         }
 
-        // 显示注册弹窗
-        function showRegisterModal() {
-            const username = prompt('请输入用户名（3-20位）：');
-            if (!username) return;
-            const password = prompt('请输入密码（至少6位）：');
-            if (!password) return;
-            const name = prompt('请输入姓名：');
-            if (!name) return;
-            const role = confirm('是否设为管理员？\n确定=管理员，取消=销售') ? 'admin' : 'sales';
-
-            registerUser({ username, password, name, role });
+        // 打开模态框
+        function openUserModal(isEdit = false) {
+            document.getElementById('userModal').classList.add('show');
+            document.getElementById('modalTitle').textContent = isEdit ? '编辑账号' : '新建账号';
+            if (!isEdit) {
+                document.getElementById('userForm').reset();
+                document.getElementById('userId').value = '';
+            }
         }
 
-        // 注册用户
-        async function registerUser(userData) {
+        // 关闭模态框
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('show');
+        }
+
+        // 保存用户
+        async function saveUser() {
+            const username = document.getElementById('modalUsername').value.trim();
+            const name = document.getElementById('modalName').value.trim();
+            const password = document.getElementById('modalPassword').value;
+            const passwordConfirm = document.getElementById('modalPasswordConfirm').value;
+            const role = document.getElementById('modalRole').value;
+            const phone = document.getElementById('modalPhone').value.trim();
+            const email = document.getElementById('modalEmail').value.trim();
+
+            // 验证
+            if (!username || !name || !password || !role) {
+                showToast('请填写必填项', 'error');
+                return;
+            }
+            if (username.length < 3 || username.length > 20) {
+                showToast('用户名长度应为3-20位', 'error');
+                return;
+            }
+            if (password.length < 6) {
+                showToast('密码至少6位', 'error');
+                return;
+            }
+            if (password !== passwordConfirm) {
+                showToast('两次密码输入不一致', 'error');
+                return;
+            }
+
+            const userData = { username, password, name, role, phone, email };
+
             try {
                 const res = await fetch(`${API_BASE}/auth/register`, {
                     method: 'POST',
@@ -490,6 +639,7 @@
                 const data = await res.json();
                 if (data.success) {
                     showToast('账号创建成功', 'success');
+                    closeUserModal();
                     loadUsers();
                 } else {
                     showToast(data.message || '创建失败', 'error');
@@ -497,7 +647,16 @@
             } catch (err) { showToast('网络错误', 'error'); }
         }
 
-        function editUser(id) { alert('编辑用户 ' + id); }
+        // 编辑用户
+        function editUser(id) {
+            // 加载用户数据并填充表单
+            openUserModal(true);
+        }
+
+        // 点击遮罩关闭
+        document.getElementById('userModal').addEventListener('click', (e) => {
+            if (e.target.id === 'userModal') closeUserModal();
+        });
 
         function statusText(status) { const map = { pending: '待跟进', contacted: '已联系', quoted: '已报价', closed: '已成交' }; return map[status] || status; }
         function formatDate(date) { return new Date(date).toLocaleString('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
