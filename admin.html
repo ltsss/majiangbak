@@ -369,9 +369,6 @@
             </div>
         </main>
     </div>
-            </div>
-        </main>
-    </div>
 
     <!-- 创建/编辑账号模态框 -->
     <div class="modal-overlay" id="userModal">
@@ -415,13 +412,22 @@
                             </select>
                         </div>
                         <div class="form-group-modal">
+                            <label>状态</label>
+                            <select id="modalStatus">
+                                <option value="1">正常</option>
+                                <option value="0">禁用</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-modal">
                             <label>手机号</label>
                             <input type="tel" id="modalPhone" placeholder="请输入手机号">
                         </div>
-                    </div>
-                    <div class="form-group-modal">
-                        <label>邮箱</label>
-                        <input type="email" id="modalEmail" placeholder="请输入邮箱">
+                        <div class="form-group-modal">
+                            <label>邮箱</label>
+                            <input type="email" id="modalEmail" placeholder="请输入邮箱">
+                        </div>
                     </div>
                 </form>
             </div>
@@ -430,21 +436,6 @@
                 <button class="btn-modal-primary" onclick="saveUser()">保存</button>
             </div>
         </div>
-    </div>
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">访客列表</h3></div>
-                        <div class="card-body">
-                            <div class="table-wrap">
-                                <table class="data-table">
-                                    <thead><tr><th>访客ID</th><th>设备</th><th>型号</th><th>系统</th><th>浏览器</th><th>IP地址</th><th>地区</th><th>访问时间</th></tr></thead>
-                                    <tbody id="visitorsTable"><tr><td colspan="8" class="loading">加载中...</td></tr></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
     </div>
 
     <script>
