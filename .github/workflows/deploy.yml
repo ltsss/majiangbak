@@ -13,31 +13,11 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
-    - name: List available secrets
-      run: |
-        echo "Available secrets (names only):"
-        echo "SSH_KEY_BASE64 is set: ${{ secrets.SSH_KEY_BASE64 != '' }}"
-        echo "SSH_KEY is set: ${{ secrets.SSH_KEY != '' }}"
-        echo "SERVER_SSH_KEY is set: ${{ secrets.SERVER_SSH_KEY != '' }}"
-        
     - name: Setup SSH key
       run: |
         mkdir -p ~/.ssh
-        if [ -n "${{ secrets.SSH_KEY_BASE64 }}" ]; then
-          echo "${{ secrets.SSH_KEY_BASE64 }}" | base64 -d > ~/.ssh/deploy_key
-          echo "Using SSH_KEY_BASE64"
-        elif [ -n "${{ secrets.SSH_KEY }}" ]; then
-          echo "${{ secrets.SSH_KEY }}" | base64 -d > ~/.ssh/deploy_key
-          echo "Using SSH_KEY"
-        elif [ -n "${{ secrets.SERVER_SSH_KEY }}" ]; then
-          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/deploy_key
-          echo "Using SERVER_SSH_KEY"
-        else
-          echo "No SSH key found!"
-          exit 1
-        fi
+        echo "${{ secrets.SSH_KEY }}" | base64 -d > ~/.ssh/deploy_key
         chmod 600 ~/.ssh/deploy_key
-        head -1 ~/.ssh/deploy_key
         ssh-keyscan -H 43.159.199.196 >> ~/.ssh/known_hosts 2>/dev/null || true
         
     - name: Copy files to server
