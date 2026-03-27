@@ -81,17 +81,117 @@ async function loadDashboard() {
 async function loadCustomers(page = 1) {
     try {
         const status = document.getElementById('customerStatusFilter').value;
+        const search = document.getElementById('customerSearch')?.value?.trim() || '';
         let url = \`\${API_BASE}/bookings?page=\${page}&limit=10\`;
         if (status) url += \`&status=\${status}\`;
+        if (search) url += \`&search=\${encodeURIComponent(search)}\`;
+        
         const res = await fetch(url, { headers: { 'Authorization': \`Bearer \${token}\` } });
         const data = await res.json();
         if (data.success) {
             const tbody = document.getElementById('customersTable');
-            tbody.innerHTML = data.data.map(b => \`<tr><td>\${b.id}</td><td>\${b.customer_name}</td><td>\${b.customer_phone}</td><td>\${b.product_series}</td><td><span class="tag tag-\${b.status}">\${statusText(b.status)}</span></td><td>\${formatDate(b.created_at)}</td><td><button class="btn-sm" onclick="viewCustomer(\${b.id})">查看</button></td></tr>\`).join('') || '<tr><td colspan="7" style="text-align:center;color:#999;">暂无数据</td></tr>';
-            customersPagination = data.pagination;
-            renderPagination('customersPagination', data.pagination, loadCustomers);
+            tbody.innerHTML = data.data.map(b => {
+                // 判断是否可以修改状态（自己的客户或管理员）
+                const canEditStatus = isAdmin || (b.handler_id === currentUser.id);
+                const statusSelect = canEditStatus 
+                    ? \`<select class="status-select tag tag-\${b.status}" onchange="quickUpdateStatus(\${b.id}, this.value, '\${b.status}')" onclick="event.stopPropagation()">
+                        <option value="pending" \${b.status === 'pending' ? 'selected' : ''}>待跟进</option>
+                        <option value="contacted" \${b.status === 'contacted' ? 'selected' : ''}>已联系</option>
+                        <option value="intention" \${b.status === 'intention' ? 'selected' : ''}>有意向</option>
+                        <option value="quoted" \${b.status === 'quoted' ? 'selected' : ''}>已报价</option>
+                        <option value="negotiating" \${b.status === 'negotiating' ? 'selected' : ''}>谈判中</option>
+                        <option value="closed" \${b.status === 'closed' ? 'selected' : ''}>已成交</option>
+                        <option value="lost" \${b.status === 'lost' ? 'selected' : ''}>已流失</option>
+                       </select>\`
+                    : \`<span class="tag tag-\${b.status}">\${statusText(b.status)}</span>\`;
+                
+                return \`<tr>
+                    <td>\${b.id}</td>
+                    <td>\${b.customer_name}</td>
+                    <td>\${b.customer_phone}</td>
+                    <td>\${b.product_series}</td>
+                    <td>\${b.handler_name || '<span style="color:#999">未分配</span>'}</td>
+                    <td>\${statusSelect}</td>
+                    <td>\${formatDate(b.created_at)}</td>
+                    <td><button class="btn-sm" onclick="event.stopPropagation(); viewCustomer(\${b.id})">查看</button></td>
+                </tr>\`;
+            }).join('') || '<tr><td colspan="8" style="text-align:center;color:#999;">暂无数据</td></tr>';
+            
+            customersPagination = data.pagination || { page: 1, totalPages: 1 };
+            renderPagination('customersPagination', customersPagination, loadCustomers);
         }
     } catch (err) { console.error('加载客户失败:', err); }
+}
+
+// 快捷更新客户状态（列表页）
+async function quickUpdateStatus(bookingId, newStatus, oldStatus) {
+    if (newStatus === oldStatus) return;
+    
+    const confirmed = confirm(\`确定将客户状态从「\${statusText(oldStatus)}」变更为「\${statusText(newStatus)}」吗？\`);
+    if (!confirmed) {
+        loadCustomers(customersPagination.page);
+        return;
+    }
+    
+    try {
+        const res = await fetch(\`\${API_BASE}/bookings/\${bookingId}/status\`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': \`Bearer \${token}\` 
+            },
+            body: JSON.stringify({ 
+                status: newStatus,
+                remark: ''
+            })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            showToast('状态更新成功', 'success');
+            loadCustomers(customersPagination.page);
+        } else {
+            showToast(data.message || '更新失败', 'error');
+            loadCustomers(customersPagination.page);
+        }
+    } catch (err) {
+        console.error('更新状态失败:', err);
+        showToast('网络错误', 'error');
+        loadCustomers(customersPagination.page);
+    }
+}
+
+// 在详情页更新客户状态（带备注）
+async function updateCustomerStatus(bookingId, newStatus, oldStatus) {
+    if (newStatus === oldStatus) return;
+    
+    const remark = document.getElementById('statusRemark')?.value?.trim() || '';
+    
+    try {
+        const res = await fetch(\`\${API_BASE}/bookings/\${bookingId}/status\`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': \`Bearer \${token}\` 
+            },
+            body: JSON.stringify({ 
+                status: newStatus,
+                remark: remark
+            })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            showToast('状态更新成功', 'success');
+            viewCustomer(bookingId);
+            loadCustomers(customersPagination.page);
+        } else {
+            showToast(data.message || '更新失败', 'error');
+        }
+    } catch (err) {
+        console.error('更新状态失败:', err);
+        showToast('网络错误', 'error');
+    }
 }
 
 async function loadUnassigned() {
@@ -241,6 +341,9 @@ async function viewCustomer(id) {
 }
 
 function renderCustomerDetail(customer) {
+    // 判断是否可以编辑（管理员或自己的客户）
+    const canEditStatus = isAdmin || (customer.handler_id === currentUser.id);
+    
     const html = \`
         <div class="detail-section"><h4>基本信息</h4><div class="detail-grid">
             <div class="detail-item"><div class="detail-label">客户姓名</div><div class="detail-value">\${customer.customer_name || '-'}</div></div>
@@ -251,12 +354,49 @@ function renderCustomerDetail(customer) {
             <div class="detail-item"><div class="detail-label">预算范围</div><div class="detail-value">\${customer.estimated_price || '-'}</div></div>
             <div class="detail-item detail-full"><div class="detail-label">页面来源</div><div class="detail-value">\${customer.page_url || '-'}</div></div>
         </div></div>
-        <div class="detail-section"><h4>跟进状态</h4><div class="detail-grid">
-            <div class="detail-item"><div class="detail-label">当前状态</div><div class="detail-value"><span class="tag tag-\${customer.status}">\${statusText(customer.status)}</span></div></div>
-            <div class="detail-item"><div class="detail-label">负责销售</div><div class="detail-value">\${customer.handler_name || '未分配'}</div></div>
-            <div class="detail-item"><div class="detail-label">提交时间</div><div class="detail-value">\${formatDate(customer.created_at)}</div></div>
-            <div class="detail-item"><div class="detail-label">更新时间</div><div class="detail-value">\${customer.updated_at ? formatDate(customer.updated_at) : '-'}</div></div>
-        </div></div>
+        <div class="detail-section">
+            <h4>跟进状态</h4>
+            <div class="detail-grid">
+                <div class="detail-item"><div class="detail-label">当前状态</div><div class="detail-value">
+                    \${canEditStatus 
+                        ? \`<select class="status-select tag tag-\${customer.status}" onchange="updateCustomerStatus(\${customer.id}, this.value, '\${customer.status}')">
+                            <option value="pending" \${customer.status === 'pending' ? 'selected' : ''}>待跟进</option>
+                            <option value="contacted" \${customer.status === 'contacted' ? 'selected' : ''}>已联系</option>
+                            <option value="intention" \${customer.status === 'intention' ? 'selected' : ''}>有意向</option>
+                            <option value="quoted" \${customer.status === 'quoted' ? 'selected' : ''}>已报价</option>
+                            <option value="negotiating" \${customer.status === 'negotiating' ? 'selected' : ''}>谈判中</option>
+                            <option value="closed" \${customer.status === 'closed' ? 'selected' : ''}>已成交</option>
+                            <option value="lost" \${customer.status === 'lost' ? 'selected' : ''}>已流失</option>
+                           </select>\`
+                        : \`<span class="tag tag-\${customer.status}">\${statusText(customer.status)}</span>\`
+                    }
+                </div></div>
+                <div class="detail-item"><div class="detail-label">负责销售</div><div class="detail-value">\${customer.handler_name || '未分配'}</div></div>
+                <div class="detail-item"><div class="detail-label">提交时间</div><div class="detail-value">\${formatDate(customer.created_at)}</div></div>
+                <div class="detail-item"><div class="detail-label">更新时间</div><div class="detail-value">\${customer.updated_at ? formatDate(customer.updated_at) : '-'}</div></div>
+            </div>
+            \${canEditStatus ? \`
+            <div style="margin-top: 16px;">
+                <div class="form-group-modal">
+                    <label>状态变更备注（可选）</label>
+                    <input type="text" id="statusRemark" placeholder="记录状态变更原因或跟进情况..." style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+            </div>\` : ''}
+        </div>
+        \${customer.status_history && customer.status_history.length > 0 ? \`
+        <div class="detail-section status-history">
+            <h4>状态变更记录</h4>
+            \${customer.status_history.map(log => \`
+                <div class="status-log-item">
+                    <span class="status-log-time">\${formatDate(log.created_at)}</span>
+                    <span class="tag tag-\${log.old_status}">\${statusText(log.old_status)}</span>
+                    <span class="status-log-arrow">→</span>
+                    <span class="tag tag-\${log.new_status}">\${statusText(log.new_status)}</span>
+                    \${log.remark ? \`<span style="color: #666; margin-left: 8px;">\${log.remark}</span>\` : ''}
+                    <span class="status-log-user">\${log.operator_name || '系统'}</span>
+                </div>
+            \`).join('')}
+        </div>\` : ''}
         \${customer.notes ? \`<div class="detail-section"><h4>备注</h4><div class="detail-item detail-full"><div class="detail-value">\${customer.notes}</div></div></div>\` : ''}
     \`;
     document.getElementById('customerDetailBody').innerHTML = html;
@@ -305,7 +445,31 @@ function renderPagination(id, pagination, callback) {
 }
 
 // 工具函数
-function statusText(status) { const map = { pending: '待跟进', contacted: '已联系', quoted: '已报价', closed: '已成交' }; return map[status] || status; }
+function statusText(status) { 
+    const map = { 
+        pending: '待跟进', 
+        contacted: '已联系', 
+        intention: '有意向',
+        quoted: '已报价', 
+        negotiating: '谈判中',
+        closed: '已成交',
+        lost: '已流失'
+    }; 
+    return map[status] || status; 
+}
+
+function getStatusColor(status) {
+    const colors = {
+        pending: '#fa8c16',
+        contacted: '#1890ff',
+        intention: '#13c2c2',
+        quoted: '#52c41a',
+        negotiating: '#722ed1',
+        closed: '#999',
+        lost: '#999'
+    };
+    return colors[status] || '#999';
+}
 function formatDate(date) { return new Date(date).toLocaleString('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
 function formatDuration(seconds) { if (!seconds) return '0秒'; if (seconds < 60) return seconds + '秒'; if (seconds < 3600) return Math.floor(seconds / 60) + '分'; return Math.floor(seconds / 3600) + '小时' + Math.floor((seconds % 3600) / 60) + '分'; }
 function formatLocation(v) { if (!v || (!v.country && !v.region && !v.city)) return '-'; if (v.country === '本地' || v.country === '-') return v.country; const parts = [v.country, v.region, v.city].filter(Boolean); return parts.join(' '); }

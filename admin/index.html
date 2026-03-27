@@ -105,14 +105,14 @@
                         <div class="card-header"><h3 class="card-title">客户列表</h3></div>
                         <div class="card-body">
                             <div class="filter-bar">
-                                <select id="customerStatusFilter"><option value="">全部状态</option><option value="pending">待跟进</option><option value="contacted">已联系</option><option value="quoted">已报价</option><option value="closed">已成交</option></select>
+                                <select id="customerStatusFilter"><option value="">全部状态</option><option value="pending">待跟进</option><option value="contacted">已联系</option><option value="intention">有意向</option><option value="quoted">已报价</option><option value="negotiating">谈判中</option><option value="closed">已成交</option><option value="lost">已流失</option></select>
                                 <input type="text" id="customerSearch" placeholder="搜索姓名或电话">
                                 <button class="btn-primary-sm" onclick="loadCustomers()">查询</button>
                             </div>
                             <div class="table-wrap">
                                 <table class="data-table">
-                                    <thead><tr><th>ID</th><th>客户姓名</th><th>电话</th><th>产品意向</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
-                                    <tbody id="customersTable"><tr><td colspan="7" class="loading">加载中...</td></tr></tbody>
+                                    <thead><tr><th>ID</th><th>客户姓名</th><th>电话</th><th>产品意向</th><th>负责销售</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
+                                    <tbody id="customersTable"><tr><td colspan="8" class="loading">加载中...</td></tr></tbody>
                                 </table>
                                 <div class="pagination" id="customersPagination"></div>
                             </div>
@@ -204,7 +204,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn-modal-secondary" onclick="closeCustomerModal()">关闭</button>
-                <button class="btn-modal-primary" id="assignBtn" onclick="showAssignModal()">分配销售</button>
+                <button class="btn-modal-primary admin-only" id="assignBtn" onclick="showAssignModal()">分配销售</button>
             </div>
         </div>
     </div>
