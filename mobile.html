@@ -262,6 +262,20 @@
         }
         .product-info { 
             padding: 20px; 
+            position: relative;
+        }
+        .product-book-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 2px;
         }
         .product-info h3 { 
             font-family: 'Noto Serif SC', serif;
@@ -561,6 +575,28 @@
             cursor: pointer;
         }
 
+        /* 右上角客服图标 */
+        .customer-service-icon {
+            position: fixed;
+            top: calc(12px + var(--safe-top));
+            right: 16px;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(201,164,92,0.3);
+            text-decoration: none;
+        }
+        .customer-service-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--black);
+        }
+
         /* 弹窗样式 */
         .modal-overlay {
             position: fixed;
@@ -800,6 +836,14 @@
         <img src="images/logo.png" alt="無界" class="header-logo">
     </header>
 
+    <!-- 右上角客服图标 -->
+    <a href="https://www.baidu.com" target="_blank" class="customer-service-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+            <path d="M7 9h10v2H7zm0-3h10v2H7z"/>
+        </svg>
+    </a>
+
     <!-- Hero区域 -->
     <section class="hero" id="home">
         <div class="hero-slider">
@@ -856,6 +900,7 @@
                         <span class="price-original">原价 ¥68,800</span>
                         <span class="price-current">¥35,000<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">立即预约</a>
                 </div>
             </div>
 
@@ -871,6 +916,7 @@
                         <span class="price-original">原价 ¥98,200</span>
                         <span class="price-current">¥49,600<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">立即预约</a>
                 </div>
             </div>
 
@@ -886,6 +932,7 @@
                         <span class="price-original">原价 ¥88,800</span>
                         <span class="price-current">¥52,000<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">立即预约</a>
                 </div>
             </div>
 
@@ -901,6 +948,7 @@
                         <span class="price-original">原价 ¥176,000</span>
                         <span class="price-current">¥93,800<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">立即预约</a>
                 </div>
             </div>
         </div>
