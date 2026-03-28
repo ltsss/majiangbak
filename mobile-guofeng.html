@@ -44,11 +44,11 @@
             left: 0;
             right: 0;
             z-index: 1000;
-            padding: calc(12px + var(--safe-top)) 20px 12px;
+            padding: calc(6px + var(--safe-top)) 0 6px 10px;
             background: linear-gradient(to bottom, rgba(245,240,232,0.98) 0%, rgba(245,240,232,0.9) 60%, transparent 100%);
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
         }
 
         .brand-logo {
@@ -56,7 +56,7 @@
             align-items: center;
             gap: 10px;
         }
-        .brand-logo img { height: 32px; width: auto; }
+        .brand-logo img { height: 82px; width: 82px; }
         .brand-logo-text {
             font-family: 'Noto Serif SC', serif;
             font-size: 22px;
@@ -65,19 +65,22 @@
             letter-spacing: 8px;
         }
 
-        /* Hero区域 - 全屏 */
+        /* Hero区域 - 图片和文案分离 */
         .hero {
-            min-height: 100vh;
-            min-height: 100dvh;
+            min-height: auto;
             position: relative;
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
             overflow: hidden;
-            padding-top: calc(80px + var(--safe-top));
-            padding-bottom: calc(100px + var(--safe-bottom));
+            padding-top: calc(60px + var(--safe-top));
+            background: var(--paper);
         }
-        .hero-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 45vh;
+            min-height: 300px;
+        }
         .hero-slide {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             opacity: 0; transition: opacity 2s ease;
@@ -91,45 +94,39 @@
         .hero-slide:nth-child(3) { background-image: url('images/page022_img02.jpeg'); }
         .hero-slide:nth-child(4) { background-image: url('images/page025_img02.jpeg'); }
         .hero-slide:nth-child(5) { background-image: url('images/page037_img02.jpeg'); }
-        .hero-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, rgba(245,240,232,0.3) 0%, rgba(245,240,232,0.1) 50%, rgba(245,240,232,0.6) 100%);
-        }
-        .hero-content { 
-            position: relative; 
-            z-index: 10; 
-            text-align: center; 
+        .hero-content {
+            position: relative;
+            text-align: center;
             width: 100%;
-            padding: 0 24px;
+            padding: 24px 24px 40px;
+            background: var(--paper);
         }
         .hero-tag {
-            font-size: 12px;
-            letter-spacing: 8px;
+            font-size: 10px;
+            letter-spacing: 6px;
             color: var(--cinnabar);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             text-transform: uppercase;
-            font-weight: 600;
-            text-shadow: 0 2px 10px rgba(245,240,232,0.9);
+            font-weight: 300;
         }
         .hero-title {
             font-family: 'Noto Serif SC', serif;
-            font-size: clamp(40px, 14vw, 64px);
-            font-weight: 600;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            letter-spacing: 12px;
-            color: var(--cinnabar);
-            text-shadow: 0 2px 20px rgba(245,240,232,0.95);
+            font-size: clamp(32px, 10vw, 48px);
+            font-weight: 300;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            letter-spacing: 8px;
+            color: var(--ink);
         }
-        .hero-title span { color: var(--jade-dark); font-weight: 700; }
-        .hero-line { width: 80px; height: 3px; background: linear-gradient(90deg, var(--cinnabar), var(--jade), var(--cinnabar)); margin: 0 auto 24px; }
+        .hero-title span { color: var(--cinnabar); font-weight: 500; }
+        .hero-line { width: 40px; height: 1px; background: var(--cinnabar); margin: 0 auto 20px; opacity: 0.5; }
         .hero-subtitle {
-            font-size: 16px;
-            color: var(--cinnabar);
-            margin-bottom: 40px;
-            font-weight: 500;
-            letter-spacing: 3px;
-            line-height: 2;
+            font-size: 14px;
+            color: var(--ink-lighter);
+            margin-bottom: 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1.8;
         }
         .hero-cta {
             display: inline-block;
@@ -144,108 +141,108 @@
         }
 
         /* 品牌介绍 */
-        .brand-section { 
-            padding: 80px 0; 
-            background: var(--paper); 
-            position: relative; 
+        .brand-section {
+            padding: 80px 0;
+            background: var(--paper);
+            position: relative;
         }
-        .brand-section::before { 
-            content: ''; 
-            position: absolute; 
-            top: 40px; 
-            left: 50%; 
-            transform: translateX(-50%); 
-            width: 1px; 
-            height: 40px; 
-            background: linear-gradient(to bottom, var(--cinnabar), transparent); 
-            opacity: 0.3; 
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--cinnabar), transparent);
+            opacity: 0.3;
         }
-        .section-header { 
-            text-align: center; 
+        .section-header {
+            text-align: center;
             margin-bottom: 48px;
             padding: 0 24px;
         }
-        .section-tag { 
-            font-size: 10px; 
-            letter-spacing: 4px; 
-            color: var(--cinnabar); 
-            margin-bottom: 12px; 
-            display: block; 
-            text-transform: uppercase; 
-            font-weight: 300; 
+        .section-tag {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--cinnabar);
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+            font-weight: 300;
         }
-        .section-title { 
+        .section-title {
             font-family: 'Noto Serif SC', serif;
             font-size: clamp(28px, 8vw, 36px);
-            font-weight: 300; 
-            letter-spacing: 6px; 
+            font-weight: 300;
+            letter-spacing: 6px;
         }
-        .brand-container { 
+        .brand-container {
             padding: 0 20px;
         }
-        .brand-image { 
-            position: relative; 
+        .brand-image {
+            position: relative;
             margin-bottom: 32px;
         }
-        .brand-image::before { 
-            content: ''; 
-            position: absolute; 
-            top: -10px; 
-            left: -10px; 
-            right: 10px; 
-            bottom: 10px; 
-            border: 1px solid var(--cinnabar); 
-            opacity: 0.15; 
-            z-index: -1; 
+        .brand-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--cinnabar);
+            opacity: 0.15;
+            z-index: -1;
         }
-        .brand-image img { 
-            width: 100%; 
-            height: auto; 
+        .brand-image img {
+            width: 100%;
+            height: auto;
             display: block;
         }
-        .brand-content h2 { 
+        .brand-content h2 {
             font-family: 'Noto Serif SC', serif;
             font-size: clamp(24px, 6vw, 28px);
-            font-weight: 300; 
-            margin-bottom: 24px; 
-            letter-spacing: 4px; 
+            font-weight: 300;
+            margin-bottom: 24px;
+            letter-spacing: 4px;
             text-align: center;
         }
         .brand-content h2 span { color: var(--cinnabar); font-weight: 500; }
-        .brand-quote { 
+        .brand-quote {
             font-family: 'Noto Serif SC', serif;
-            font-size: 18px; 
-            line-height: 1.8; 
-            color: var(--ink); 
-            margin-bottom: 24px; 
-            font-weight: 300; 
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--ink);
+            margin-bottom: 24px;
+            font-weight: 300;
             letter-spacing: 1px;
             text-align: center;
         }
-        .brand-text { 
-            font-size: 14px; 
-            line-height: 1.9; 
-            color: var(--ink-lighter); 
-            margin-bottom: 16px; 
+        .brand-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--ink-lighter);
+            margin-bottom: 16px;
             font-weight: 300;
             text-align: center;
         }
 
         /* 产品展示 - 卡片式 */
-        .products-section { 
-            padding: 80px 0; 
-            background: var(--paper-dark); 
-            position: relative; 
+        .products-section {
+            padding: 80px 0;
+            background: var(--paper-dark);
+            position: relative;
         }
-        .products-section::before { 
-            content: ''; 
-            position: absolute; 
-            top: 0; 
-            left: 0; 
-            right: 0; 
-            height: 1px; 
-            background: linear-gradient(90deg, transparent, var(--cinnabar), transparent); 
-            opacity: 0.2; 
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cinnabar), transparent);
+            opacity: 0.2;
         }
         .product-list {
             padding: 0 16px;
@@ -257,16 +254,16 @@
             overflow: hidden;
             position: relative;
         }
-        .product-image-wrap { 
-            position: relative; 
+        .product-image-wrap {
+            position: relative;
             overflow: hidden;
             aspect-ratio: 4/3;
         }
-        .product-image-wrap img { 
-            width: 100%; 
+        .product-image-wrap img {
+            width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block; 
+            display: block;
         }
         .product-tag-corner {
             position: absolute;
@@ -283,8 +280,8 @@
             border-radius: 20px 0 0 20px;
             box-shadow: -4px 4px 15px rgba(107,142,125,0.3);
         }
-        .product-info { 
-            padding: 20px; 
+        .product-info {
+            padding: 20px;
             position: relative;
         }
         .product-book-btn {
@@ -306,66 +303,66 @@
             transform: scale(0.95);
             background: var(--cinnabar-light);
         }
-        .product-info h3 { 
+        .product-info h3 {
             font-family: 'Noto Serif SC', serif;
-            font-size: 22px; 
-            font-weight: 400; 
-            margin-bottom: 12px; 
-            letter-spacing: 4px; 
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: 4px;
         }
-        .product-desc { 
-            font-size: 13px; 
-            color: var(--ink-lighter); 
-            line-height: 1.8; 
-            margin-bottom: 16px; 
-            font-weight: 300; 
+        .product-desc {
+            font-size: 13px;
+            color: var(--ink-lighter);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-weight: 300;
         }
-        .product-price { 
+        .product-price {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            margin-bottom: 20px; 
-            padding-bottom: 20px; 
-            border-bottom: 1px solid var(--paper-dark); 
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--paper-dark);
         }
-        .price-original { 
-            font-size: 12px; 
-            color: #999; 
-            text-decoration: line-through; 
-            font-weight: 300; 
+        .price-original {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+            font-weight: 300;
         }
-        .price-current { 
+        .price-current {
             font-family: 'Noto Serif SC', serif;
-            font-size: 32px; 
-            font-weight: 300; 
-            color: var(--cinnabar); 
-            letter-spacing: 1px; 
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--cinnabar);
+            letter-spacing: 1px;
         }
-        .price-unit { 
-            font-size: 12px; 
-            color: var(--ink-lighter); 
-            margin-left: 2px; 
-            font-weight: 300; 
+        .price-unit {
+            font-size: 12px;
+            color: var(--ink-lighter);
+            margin-left: 2px;
+            font-weight: 300;
         }
-        .btn-outline { 
+        .btn-outline {
             display: block;
             width: 100%;
-            padding: 14px; 
-            border: 1px solid var(--cinnabar); 
-            color: var(--cinnabar); 
-            font-size: 13px; 
-            letter-spacing: 3px; 
-            text-decoration: none; 
+            padding: 14px;
+            border: 1px solid var(--cinnabar);
+            color: var(--cinnabar);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-decoration: none;
             text-align: center;
-            background: transparent; 
+            background: transparent;
             border-radius: 2px;
         }
 
         /* 流程 - 横向滑动 */
-        .process-section { 
-            padding: 80px 0; 
-            background: var(--paper); 
-            position: relative; 
+        .process-section {
+            padding: 80px 0;
+            background: var(--paper);
+            position: relative;
         }
         .process-scroll {
             overflow-x: auto;
@@ -374,41 +371,41 @@
             scrollbar-width: none;
         }
         .process-scroll::-webkit-scrollbar { display: none; }
-        .process-steps { 
-            display: flex; 
+        .process-steps {
+            display: flex;
             gap: 12px;
             min-width: max-content;
         }
-        .process-step { 
+        .process-step {
             flex: 0 0 140px;
-            text-align: center; 
+            text-align: center;
             padding: 20px 16px;
             background: var(--paper);
             border-radius: 4px;
             border: 1px solid var(--paper-dark);
         }
-        .step-number { 
+        .step-number {
             font-family: 'Noto Serif SC', serif;
-            font-size: 12px; 
-            font-weight: 300; 
-            color: var(--cinnabar); 
-            margin-bottom: 12px; 
-            letter-spacing: 2px; 
-            display: inline-block; 
-            padding: 8px 12px; 
-            border: 1px solid rgba(201,164,92,0.2); 
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--cinnabar);
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid rgba(201,164,92,0.2);
         }
-        .step-title { 
-            font-size: 15px; 
-            font-weight: 400; 
-            margin-bottom: 8px; 
-            letter-spacing: 1px; 
+        .step-title {
+            font-size: 15px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
         }
-        .step-desc { 
-            font-size: 12px; 
-            color: var(--ink-lighter); 
-            line-height: 1.6; 
-            font-weight: 300; 
+        .step-desc {
+            font-size: 12px;
+            color: var(--ink-lighter);
+            line-height: 1.6;
+            font-weight: 300;
         }
 
         /* 客户评价 */
@@ -483,76 +480,76 @@
         }
 
         /* CTA区域 */
-        .cta-section { 
-            padding: 80px 20px calc(100px + var(--safe-bottom)); 
-            background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-dark) 100%); 
-            text-align: center; 
-            position: relative; 
+        .cta-section {
+            padding: 80px 20px calc(100px + var(--safe-bottom));
+            background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-dark) 100%);
+            text-align: center;
+            position: relative;
         }
-        .cta-section::before { 
-            content: ''; 
-            position: absolute; 
-            top: 0; 
-            left: 0; 
-            right: 0; 
-            height: 1px; 
-            background: linear-gradient(90deg, transparent, var(--cinnabar), transparent); 
-            opacity: 0.2; 
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cinnabar), transparent);
+            opacity: 0.2;
         }
-        .cta-content { 
+        .cta-content {
             max-width: 400px;
             margin: 0 auto;
-            position: relative; 
+            position: relative;
         }
-        .cta-content::before { 
-            content: ''; 
-            position: absolute; 
-            top: -40px; 
-            left: 50%; 
-            transform: translateX(-50%); 
-            width: 1px; 
-            height: 30px; 
-            background: var(--cinnabar); 
-            opacity: 0.3; 
+        .cta-content::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 30px;
+            background: var(--cinnabar);
+            opacity: 0.3;
         }
-        .cta-title { 
+        .cta-title {
             font-family: 'Noto Serif SC', serif;
             font-size: clamp(24px, 7vw, 32px);
-            font-weight: 300; 
-            margin-bottom: 16px; 
-            letter-spacing: 4px; 
+            font-weight: 300;
+            margin-bottom: 16px;
+            letter-spacing: 4px;
         }
-        .cta-subtitle { 
-            font-size: 13px; 
-            color: var(--ink-lighter); 
-            margin-bottom: 32px; 
-            line-height: 1.8; 
-            font-weight: 300; 
-            letter-spacing: 1px; 
+        .cta-subtitle {
+            font-size: 13px;
+            color: var(--ink-lighter);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
         }
-        .cta-form { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 12px; 
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
             margin-bottom: 24px;
         }
-        .cta-form input { 
-            padding: 16px 18px; 
-            background: transparent; 
-            border: 1px solid var(--paper-dark); 
-            color: var(--ink); 
-            font-size: 14px; 
+        .cta-form input {
+            padding: 16px 18px;
+            background: transparent;
+            border: 1px solid var(--paper-dark);
+            color: var(--ink);
+            font-size: 14px;
             border-radius: 2px;
-            letter-spacing: 0.5px; 
+            letter-spacing: 0.5px;
         }
-        .cta-form input:focus { 
-            outline: none; 
-            border-color: var(--cinnabar); 
-            background: rgba(201,164,92,0.03); 
+        .cta-form input:focus {
+            outline: none;
+            border-color: var(--cinnabar);
+            background: rgba(201,164,92,0.03);
         }
-        .cta-form input::placeholder { 
-            color: #999; 
-            font-weight: 300; 
+        .cta-form input::placeholder {
+            color: #999;
+            font-weight: 300;
         }
         .btn-primary {
             display: block;
@@ -575,39 +572,39 @@
             transform: translateY(-2px);
             box-shadow: 0 10px 30px rgba(107,142,125,0.3);
         }
-        .cta-trust { 
-            margin-top: 24px; 
+        .cta-trust {
+            margin-top: 24px;
         }
-        .cta-trust p { 
-            font-size: 12px; 
-            color: var(--ink-lighter); 
-            letter-spacing: 1px; 
-            font-weight: 300; 
+        .cta-trust p {
+            font-size: 12px;
+            color: var(--ink-lighter);
+            letter-spacing: 1px;
+            font-weight: 300;
         }
-        .cta-trust span { 
-            color: var(--cinnabar); 
-            font-weight: 500; 
+        .cta-trust span {
+            color: var(--cinnabar);
+            font-weight: 500;
         }
 
         /* 底部固定CTA */
-        .floating-cta { 
-            position: fixed; 
-            bottom: 0; 
-            left: 0; 
-            right: 0; 
-            background: linear-gradient(to right, var(--jade-dark), var(--jade), var(--jade-dark)); 
-            padding: 16px 20px calc(16px + var(--safe-bottom)); 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            z-index: 999; 
+        .floating-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to right, var(--jade-dark), var(--jade), var(--jade-dark));
+            padding: 16px 20px calc(16px + var(--safe-bottom));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
             border: none;
             width: 100%;
-            font-family: 'Noto Serif SC', serif; 
-            font-size: 16px; 
-            font-weight: 400; 
-            color: var(--paper); 
-            letter-spacing: 4px; 
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--paper);
+            letter-spacing: 4px;
             cursor: pointer;
             text-decoration: none;
         }
@@ -877,8 +874,7 @@
     <!-- 顶部导航 -->
     <header class="mobile-header">
         <div class="brand-logo">
-            <span class="brand-logo-text">無界茶台</span>
-            <img src="images/logo_無界_主logo_高清.jpg" alt="無界">
+            <img src="images/logo2.png" alt="無界">
         </div>
     </header>
 
@@ -896,13 +892,11 @@
             <div class="hero-slide"></div>
             <div class="hero-slide"></div>
         </div>
-        <div class="hero-overlay"></div>
         <div class="hero-content">
             <p class="hero-tag">新国风 · 轻奢茶空间</p>
             <h1 class="hero-title">無界<span>茶台</span></h1>
             <div class="hero-line"></div>
-            <p class="hero-subtitle">只卖高端 · 不做杂货铺<br>为您打造独属的生意“场”！</p>
-
+            <p class="hero-subtitle">只卖高端 · 不做杂货铺<br>为您打造独属的生意"场"！</p>
         </div>
     </section>
 
