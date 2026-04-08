@@ -41,14 +41,14 @@
             left: 0;
             right: 0;
             z-index: 1000;
-            padding: calc(12px + var(--safe-top)) 0 12px 10px;
+            padding: calc(6px + var(--safe-top)) 0 6px 10px;
             background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 60%, transparent 100%);
             display: flex;
             align-items: center;
             justify-content: flex-start;
         }
 
-        .header-logo { height: 88px; width: 88px; opacity: 0.9; filter: brightness(1.2); }
+        .header-logo { height: 82px; width: 82px; opacity: 0.9; filter: brightness(1.2); }
 
         /* Hero区域 - 图片和文案分离 */
         .hero {
@@ -262,6 +262,26 @@
         }
         .product-info { 
             padding: 20px; 
+            position: relative;
+        }
+        .product-book-btn {
+            position: absolute;
+            bottom: 68px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .product-book-btn:active {
+            transform: scale(0.95);
+            background: var(--gold-light);
         }
         .product-info h3 { 
             font-family: 'Noto Serif SC', serif;
@@ -554,11 +574,39 @@
             border: none;
             width: 100%;
             font-family: 'Noto Serif SC', serif; 
-            font-size: 16px; 
-            font-weight: 400; 
-            color: var(--black); 
-            letter-spacing: 4px; 
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: 6px;
             cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* 右上角客服图标 */
+        .customer-service-icon {
+            position: fixed;
+            top: calc(6px + var(--safe-top));
+            right: 16px;
+            z-index: 1001;
+            width: 82px;
+            height: 82px;
+            background: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+        }
+        .customer-service-icon:active {
+            transform: scale(0.92);
+        }
+        .customer-service-icon img {
+            width: 82px;
+            height: 82px;
+            object-fit: contain;
         }
 
         /* 弹窗样式 */
@@ -793,12 +841,26 @@
             50% { transform: translateX(4px); }
         }
     </style>
+<script>
+var _hmt = _hmt || [];
+(function() {
+ var hm = document.createElement("script");
+ hm.src = "https://hm.baidu.com/hm.js?8680d8530e58e00f4624722aa037d311";
+ var s = document.getElementsByTagName("script")[0];
+ s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
     <!-- 顶部导航 -->
     <header class="mobile-header">
         <img src="images/logo.png" alt="無界" class="header-logo">
     </header>
+
+    <!-- 右上角客服图标 -->
+    <a href="https://www.baidu.com" target="_blank" class="customer-service-icon">
+        <img src="images/kefu.png" alt="客服">
+    </a>
 
     <!-- Hero区域 -->
     <section class="hero" id="home">
@@ -851,11 +913,12 @@
                 </div>
                 <div class="product-info">
                     <h3>悦·林壑</h3>
-                    <p class="product-desc">3050×800×730mm<br>结疤白象木纹+爵士白大理石，自然纹理，山水意境，回归本真，找回最初的自己。</p>
+                    <p class="product-desc">编号：RD1-040,尺寸：3050×800×730mm<br>结疤白象木纹+爵士白大理石，自然纹理，山水意境，回归本真，找回最初的自己。</p>
                     <div class="product-price">
-                        <span class="price-original">原价 ¥68,800</span>
-                        <span class="price-current">¥35,000<span class="price-unit">起</span></span>
+                        <span class="price-original">商场参考价 ¥10,800</span>
+                        <span class="price-current">¥7,500<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">即刻臻制</a>
                 </div>
             </div>
 
@@ -866,11 +929,12 @@
                 </div>
                 <div class="product-info">
                     <h3>艺·诗意</h3>
-                    <p class="product-desc">1.8-2.4M 可升降<br>黑胡桃木纹+复古洞石桌腿，触控智能升降，颜值与实用兼备，科技赋能品质生活。</p>
+                    <p class="product-desc">编号：CXZ-005,尺寸：1.8-2.4M<br>黑胡桃木纹+复古洞石桌腿，触控智能升降，颜值与实用兼备，科技赋能品质生活。</p>
                     <div class="product-price">
-                        <span class="price-original">原价 ¥98,200</span>
-                        <span class="price-current">¥49,600<span class="price-unit">起</span></span>
+                        <span class="price-original">商场参考价 ¥18,000</span>
+                        <span class="price-current">¥9,800<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">即刻臻制</a>
                 </div>
             </div>
 
@@ -881,11 +945,12 @@
                 </div>
                 <div class="product-info">
                     <h3>永·超然</h3>
-                    <p class="product-desc">2.2-2.5M<br>柚木纹+茶桌本体木色，返璞归真的设计和温润的质感，尽显大道至简，充满东方韵味。</p>
+                    <p class="product-desc">编号：RD1-051,尺寸：2.2-2.5M<br>柚木纹+茶桌本体木色，返璞归真的设计和温润的质感，尽显大道至简，充满东方韵味。</p>
                     <div class="product-price">
-                        <span class="price-original">原价 ¥88,800</span>
-                        <span class="price-current">¥52,000<span class="price-unit">起</span></span>
+                        <span class="price-original">商场参考价 ¥32,800</span>
+                        <span class="price-current">¥15,000<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">即刻臻制</a>
                 </div>
             </div>
 
@@ -896,11 +961,12 @@
                 </div>
                 <div class="product-info">
                     <h3>隐·江山</h3>
-                    <p class="product-desc">2.7-3.5M<br>直纹锯齿纹橡木纹+洞石薄片石脚+普拉达大理石岛台，大气磅礴，尽显王者之风。</p>
+                    <p class="product-desc">编号：CXZ-038,尺寸：2.7-3.5M<br>直纹锯齿纹橡木纹+洞石薄片石脚+普拉达大理石岛台，大气磅礴，尽显王者之风。</p>
                     <div class="product-price">
-                        <span class="price-original">原价 ¥176,000</span>
-                        <span class="price-current">¥93,800<span class="price-unit">起</span></span>
+                        <span class="price-original">商场参考价 ¥66,000</span>
+                        <span class="price-current">¥38,000<span class="price-unit">起</span></span>
                     </div>
+                    <a href="https://www.baidu.com" target="_blank" class="product-book-btn">即刻臻制</a>
                 </div>
             </div>
         </div>
@@ -995,75 +1061,8 @@
         </div>
     </section>
 
-    <!-- 弹窗 - 步骤1：选择产品 -->
-    <div class="modal-overlay" id="modalStep1">
-        <div class="modal-content">
-            <button class="modal-close" id="closeStep1">&times;</button>
-            <h2 class="modal-title">选择您心仪的茶台</h2>
-            <p class="modal-subtitle">请配置您想要的产品规格</p>
-            
-            <form class="modal-form" id="productForm">
-                <div class="form-group">
-                    <label class="form-label">产品系列</label>
-                    <select class="form-select" id="productSeries" required>
-                        <option value="">请选择系列</option>
-                        <option value="linhe">悦·系列</option>
-                        <option value="shiyi">艺·系列</option>
-                        <option value="chaoran">永·系列</option>
-                        <option value="jiangshan">隐·系列</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">产品型号</label>
-                    <select class="form-select" id="productModel" required>
-                        <option value="">请先选择系列</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">大理石选择</label>
-                    <select class="form-select" id="marbleType" required>
-                        <option value="">请选择大理石</option>
-                        <option value="jazz-white">爵士白大理石</option>
-                        <option value="prada-green">普拉达绿大理石</option>
-                        <option value="cave-stone">复古洞石</option>
-                        <option value="travertine">洞石薄片</option>
-                    </select>
-                </div>
-
-                <div class="price-estimate" id="priceEstimate">
-                    <span class="price-label">预计价格</span>
-                    <span class="price-value" id="priceValue">--</span>
-                </div>
-
-                <button type="submit" class="btn-primary">下一步</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- 弹窗 - 步骤2：联系信息 -->
-    <div class="modal-overlay" id="modalStep2">
-        <div class="modal-content">
-            <button class="modal-back" id="backToStep1">&larr;</button>
-            <button class="modal-close" id="closeStep2">&times;</button>
-            <h2 class="modal-title">获取专属方案</h2>
-            <p class="modal-subtitle">告诉我们您的联系方式<br>48小时内出3D效果图 + 详细报价</p>
-            
-            <form class="modal-form" id="bookingForm">
-                <input type="text" id="customerName" placeholder="您的称呼" required>
-                <input type="tel" id="customerPhone" placeholder="联系电话" required maxlength="11" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                <button type="submit" class="btn-primary" id="submitBtn">提交方案</button>
-            </form>
-
-            <div class="modal-trust">
-                <p>已服务 <span>2,847</span> 位企业家 · 平均节省 <span>62%</span> 预算</p>
-            </div>
-        </div>
-    </div>
-
     <!-- 底部固定CTA -->
-    <button class="floating-cta" id="openModal">预约品鉴</button>
+    <a href="https://www.baidu.com" target="_blank" class="floating-cta" id="openModal">尊享匠心定制</a>
 
     <script>
         // Hero轮播
@@ -1073,7 +1072,7 @@
             slides[currentSlide].classList.remove('active');
             currentSlide = (currentSlide + 1) % slides.length;
             slides[currentSlide].classList.add('active');
-        }, 5000);
+        }, 3000);
 
         // 滚动动画
         const observer = new IntersectionObserver((entries) => {
@@ -1084,210 +1083,19 @@
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        // 弹窗控制 - 步骤1和步骤2
-        const modalStep1 = document.getElementById('modalStep1');
-        const modalStep2 = document.getElementById('modalStep2');
-        const openModalBtn = document.getElementById('openModal');
-        const closeStep1Btn = document.getElementById('closeStep1');
-        const closeStep2Btn = document.getElementById('closeStep2');
-        const backToStep1Btn = document.getElementById('backToStep1');
-        const productForm = document.getElementById('productForm');
-        const bookingForm = document.getElementById('bookingForm');
-        const productSeries = document.getElementById('productSeries');
-        const productModel = document.getElementById('productModel');
+        // 弹窗控制 - 已禁用，改为直接跳转百度
+        // const modalStep1 = document.getElementById('modalStep1');
+        // const modalStep2 = document.getElementById('modalStep2');
+        // const openModalBtn = document.getElementById('openModal');
+        // const closeStep1Btn = document.getElementById('closeStep1');
+        // const closeStep2Btn = document.getElementById('closeStep2');
+        // const backToStep1Btn = document.getElementById('backToStep1');
+        // const productForm = document.getElementById('productForm');
+        // const bookingForm = document.getElementById('bookingForm');
+        // const productSeries = document.getElementById('productSeries');
+        // const productModel = document.getElementById('productModel');
 
-        // 产品型号
-        const models = {
-            'linhe': [
-                { value: '3050', text: '3050×800×730mm', price: 36000 },
-                { value: '2800', text: '2800×750×700mm', price: 32000 }
-            ],
-            'shiyi': [
-                { value: '1800', text: '1.8M 标准款', price: 49600 },
-                { value: '2100', text: '2.1M 升降款', price: 56000 },
-                { value: '2400', text: '2.4M 豪华款', price: 62000 }
-            ],
-            'chaoran': [
-                { value: '2200', text: '2.2M 标准款', price: 52000 },
-                { value: '2350', text: '2.35M 加长款', price: 55000 },
-                { value: '2500', text: '2.5M 尊享款', price: 58000 }
-            ],
-            'jiangshan': [
-                { value: '2700', text: '2.7M 标准款', price: 93800 },
-                { value: '3100', text: '3.1M 加长款', price: 108000 },
-                { value: '3500', text: '3.5M 旗舰款', price: 128000 }
-            ]
-        };
-
-        // 大理石加价
-        const marblePrices = {
-            'jazz-white': 0,
-            'prada-green': 5000,
-            'cave-stone': 3000,
-            'travertine': 4000
-        };
-
-        const priceValue = document.getElementById('priceValue');
-        const marbleType = document.getElementById('marbleType');
-
-        // 更新预计价格
-        function updatePrice() {
-            const series = productSeries.value;
-            const model = productModel.value;
-            const marble = marbleType.value;
-
-            if (!series || !model || !marble) {
-                priceValue.textContent = '--';
-                priceValue.classList.add('empty');
-                return;
-            }
-
-            const modelData = models[series].find(m => m.value === model);
-            const basePrice = modelData ? modelData.price : 0;
-            const marbleAdd = marblePrices[marble] || 0;
-            const totalPrice = basePrice + marbleAdd;
-
-            priceValue.textContent = '¥' + totalPrice.toLocaleString();
-            priceValue.classList.remove('empty');
-        }
-
-        // 系列改变时更新型号选项
-        productSeries.addEventListener('change', () => {
-            const series = productSeries.value;
-            productModel.innerHTML = '<option value="">请选择型号</option>';
-            if (series && models[series]) {
-                models[series].forEach(model => {
-                    const option = document.createElement('option');
-                    option.value = model.value;
-                    option.textContent = model.text;
-                    option.dataset.price = model.price;
-                    productModel.appendChild(option);
-                });
-            }
-            updatePrice();
-        });
-
-        // 型号改变时更新价格
-        productModel.addEventListener('change', updatePrice);
-
-        // 大理石改变时更新价格
-        marbleType.addEventListener('change', updatePrice);
-
-        function openModal(modal) {
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-            setTimeout(() => modal.classList.add('active'), 10);
-        }
-
-        function closeModal(modal) {
-            modal.classList.remove('active');
-            setTimeout(() => {
-                modal.style.display = 'none';
-                document.body.style.overflow = '';
-            }, 300);
-        }
-
-        // 打开步骤1
-        openModalBtn.addEventListener('click', () => openModal(modalStep1));
-
-        // 关闭步骤1
-        closeStep1Btn.addEventListener('click', () => closeModal(modalStep1));
-        modalStep1.addEventListener('click', (e) => {
-            if (e.target === modalStep1) closeModal(modalStep1);
-        });
-
-        // 关闭步骤2
-        closeStep2Btn.addEventListener('click', () => {
-            closeModal(modalStep2);
-            productForm.reset();
-            productModel.innerHTML = '<option value="">请先选择系列</option>';
-        });
-        modalStep2.addEventListener('click', (e) => {
-            if (e.target === modalStep2) {
-                closeModal(modalStep2);
-                productForm.reset();
-                productModel.innerHTML = '<option value="">请先选择系列</option>';
-            }
-        });
-
-        // 返回步骤1
-        backToStep1Btn.addEventListener('click', () => {
-            closeModal(modalStep2);
-            setTimeout(() => openModal(modalStep1), 300);
-        });
-
-        // 步骤1提交 - 进入步骤2
-        productForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            closeModal(modalStep1);
-            setTimeout(() => openModal(modalStep2), 300);
-        });
-
-        // 步骤2提交 - 调用后端API
-        bookingForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const submitBtn = document.getElementById('submitBtn');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = '提交中...';
-            submitBtn.disabled = true;
-
-            const formData = {
-                customer_name: document.getElementById('customerName').value,
-                customer_phone: document.getElementById('customerPhone').value,
-                product_series: productSeries.value,
-                product_model: productModel.value,
-                marble_type: marbleType.value,
-                estimated_price: priceValue.textContent !== '--' ? parseFloat(priceValue.textContent.replace(/[^0-9]/g, '')) : null
-            };
-
-            console.log('提交数据:', formData);
-
-            // 前端验证
-            if (!formData.customer_name || !formData.customer_phone || !formData.product_series || !formData.product_model || !formData.marble_type) {
-                alert('请填写所有必填项');
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-                return;
-            }
-
-            // 验证手机号格式
-            const phoneRegex = /^1[3-9]\d{9}$/;
-            if (!phoneRegex.test(formData.customer_phone)) {
-                alert('手机号码不符合规范，请重新输入');
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-                return;
-            }
-
-            try {
-                const response = await fetch('/api/bookings', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    alert('预约提交成功！我们将尽快与您联系。');
-                    closeModal(modalStep2);
-                    bookingForm.reset();
-                    productForm.reset();
-                    productModel.innerHTML = '<option value="">请先选择系列</option>';
-                    priceValue.textContent = '--';
-                } else {
-                    const errorMsg = result.errors ? result.errors.map(e => e.msg).join('\n') : (result.message || '请稍后重试');
-                    alert('提交失败：' + errorMsg);
-                }
-            } catch (error) {
-                console.error('提交错误:', error);
-                alert('网络错误，请检查网络连接后重试');
-            } finally {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }
-        });
+        // 弹窗相关代码已禁用，改为直接跳转百度
     </script>
     <script src="js/tracking.js"></script>
 </body>
