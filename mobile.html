@@ -840,6 +840,35 @@
             0%, 100% { transform: translateX(0); }
             50% { transform: translateX(4px); }
         }
+
+        /* 底部关于链接 */
+        .mobile-footer {
+            padding: 30px 24px calc(100px + var(--safe-bottom));
+            text-align: center;
+            background: var(--black);
+            border-top: 1px solid var(--gray-dark);
+        }
+        .about-link {
+            display: inline-block;
+            font-size: 14px;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            padding: 8px 24px;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+        .about-link:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+        .copyright {
+            font-size: 11px;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
     </style>
 <script>
 var _hmt = _hmt || [];
@@ -1063,6 +1092,12 @@ var _hmt = _hmt || [];
 
     <!-- 底部固定CTA -->
     <a href="https://www.baidu.com" target="_blank" class="floating-cta" id="openModal">尊享匠心定制</a>
+
+    <!-- 底部关于链接 -->
+    <footer class="mobile-footer">
+        <a href="about.html" class="about-link">关于無界</a>
+        <p class="copyright">© 2024 無界茶台 版权所有</p>
+    </footer>
 
     <script>
         // Hero轮播

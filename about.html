@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>关于無界 | 無界茶台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a45c;
+            --gold-light: #d4b76a;
+            --gold-dark: #b08d4b;
+            --black: #0a0a0a;
+            --black-light: #141414;
+            --black-lighter: #1c1c1c;
+            --gray-dark: #2a2a2a;
+            --gray: #555;
+            --gray-light: #888;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--black);
+            color: #fafafa;
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 顶部导航 */
+        .mobile-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: calc(6px + var(--safe-top)) 0 6px 10px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 60%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .header-logo { height: 82px; width: 82px; opacity: 0.9; filter: brightness(1.2); }
+        .back-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 14px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            padding-top: calc(100px + var(--safe-top));
+            padding-bottom: calc(40px + var(--safe-bottom));
+        }
+
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            padding: 20px 24px 40px;
+        }
+        .page-tag {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+        .page-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        /* 内容区块 */
+        .section {
+            padding: 32px 24px;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .section-text {
+            font-size: 14px;
+            line-height: 2;
+            color: #ccc;
+            margin-bottom: 16px;
+        }
+        .section-text strong {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* 数据展示 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .stat-item {
+            background: var(--black-light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--gray-dark);
+        }
+        .stat-number {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray-light);
+            letter-spacing: 1px;
+        }
+
+        /* 工艺列表 */
+        .craft-list {
+            margin-top: 20px;
+        }
+        .craft-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        .craft-item:last-child {
+            border-bottom: none;
+        }
+        .craft-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(201,164,92,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .craft-content h4 {
+            font-size: 15px;
+            color: var(--gold);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .craft-content p {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* 公司信息 */
+        .company-info {
+            background: var(--black-light);
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid var(--gray-dark);
+        }
+        .company-name {
+            font-size: 16px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .company-detail {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* 底部 */
+        .page-footer {
+            padding: 40px 24px;
+            text-align: center;
+            background: var(--black-light);
+        }
+        .footer-logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+        .footer-text {
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        /* 动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="mobile-header">
+        <img src="images/logo.png" alt="無界" class="header-logo">
+        <a href="mobile.html" class="back-btn">返回</a>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <p class="page-tag">About Wujie</p>
+            <h1 class="page-title">关于無界</h1>
+        </div>
+
+        <!-- 品牌简介 -->
+        <section class="section fade-in">
+            <h2 class="section-title">品牌实力</h2>
+            <p class="section-text">
+                無界茶台隶属于<strong>珲春云序智联信息科技有限公司</strong>，是一家专注于高端茶空间定制的品牌管理企业。公司经营范围涵盖品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务。
+            </p>
+            <p class="section-text">
+                我们拥有<strong>浙江台州10万平方米的生产基地</strong>，配备先进的生产设备与精湛的工艺技术，致力于为客户提供从设计到交付的一站式高端定制服务。
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10万+</div>
+                    <div class="stat-label">平方米生产基地</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50-60天</div>
+                    <div class="stat-label">精工定制周期</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 材质工艺 -->
+        <section class="section fade-in">
+            <h2 class="section-title">材质与工艺</h2>
+            <p class="section-text">
+                無界茶台坚持选用全球顶级原材料，融合意大利精湛工艺，每一件产品都经过50-60天的精工细作，确保品质卓越。
+            </p>
+            
+            <div class="craft-list">
+                <div class="craft-item">
+                    <div class="craft-icon">🌳</div>
+                    <div class="craft-content">
+                        <h4>欧洲进口榉木框架</h4>
+                        <p>选用欧洲优质榉木，质地坚硬、纹理优美，为茶台提供稳固支撑</p>
+                    </div>
+                </div>
+                <div class="craft-item">
+                    <div class="craft-icon">🪵</div>
+                    <div class="craft-content">
+                        <h4>E0级实木多层板台面</h4>
+                        <p>环保等级达到E0标准，健康无醛，结构稳定不易变形</p>
+                    </div>
+                </div>
+                <div class="craft-item">
+                    <div class="craft-icon">⛰️</div>
+                    <div class="craft-content">
+                        <h4>天然大理石</h4>
+                        <p>精选天然大理石，每一块纹理独一无二，彰显自然之美</p>
+                    </div>
+                </div>
+                <div class="craft-item">
+                    <div class="craft-icon">🎨</div>
+                    <div class="craft-content">
+                        <h4>意大利进口ALPI木皮</h4>
+                        <p>采用意大利ALPI品牌木皮，色彩饱满、质感细腻</p>
+                    </div>
+                </div>
+                <div class="craft-item">
+                    <div class="craft-icon">✨</div>
+                    <div class="craft-content">
+                        <h4>意大利ICA油漆</h4>
+                        <p>使用意大利ICA环保油漆，色泽持久、触感温润</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 品牌理念 -->
+        <section class="section fade-in">
+            <h2 class="section-title">品牌理念</h2>
+            <p class="section-text">
+                <strong>"潮流引领，质量为基"</strong>——这是無界茶台始终坚守的品牌理念。
+            </p>
+            <p class="section-text">
+                每一件产品都是潮流与质量的结晶，是传承与创新的对话。無界希望成为您身份地位的第二张名片，通过我们的努力，为您打造独属于您自己的生意场。
+            </p>
+            <p class="section-text">
+                我们专注高端茶台定制，不做杂货铺。只为追求品质生活的您，提供最具格调的茶空间解决方案。
+            </p>
+        </section>
+
+        <!-- 销售代理 -->
+        <section class="section fade-in">
+            <h2 class="section-title">销售代理</h2>
+            <div class="company-info">
+                <div class="company-name">珲春云序智联信息科技有限公司</div>
+                <div class="company-detail">
+                    经营范围：品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <div class="page-footer">
+            <img src="images/logo.png" alt="無界" class="footer-logo">
+            <p class="footer-text">無界茶台 · 只卖高端 · 不做杂货铺</p>
+        </div>
+    </main>
+
+    <script>
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>
