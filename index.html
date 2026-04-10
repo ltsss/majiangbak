@@ -153,7 +153,10 @@ var _hmt = _hmt || [];
         .section-header { 
             text-align: center; 
             margin-bottom: 48px;
-            padding: 0 24px;
+            padding: 0 16px;
+        }
+        .testimonials-section .section-header {
+            padding: 0 16px;
         }
         .section-tag { 
             font-size: 10px; 
@@ -410,13 +413,16 @@ var _hmt = _hmt || [];
 
         /* 客户评价 */
         .testimonials-section {
-            padding: 80px 0;
+            padding: 80px 0 0 0;
             background: var(--black-light);
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
         }
         .testimonials-scroll {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             padding: 0;
+            margin: 0;
             scrollbar-width: none;
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
@@ -424,15 +430,15 @@ var _hmt = _hmt || [];
         .testimonials-scroll::-webkit-scrollbar { display: none; }
         .testimonials-track {
             display: flex;
-            gap: 12px;
-            width: 100%;
-            padding: 0 16px;
+            gap: 0;
+            width: 100vw;
+            padding: 0;
         }
         .testimonial-card {
-            flex: 1 1 0;
-            min-width: 0;
+            flex: 0 0 calc(100vw / 3);
+            width: calc(100vw / 3);
             background: var(--black-lighter);
-            border-radius: 4px;
+            border-radius: 0;
             scroll-snap-align: start;
             overflow: hidden;
         }
