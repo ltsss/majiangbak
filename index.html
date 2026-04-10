@@ -69,7 +69,7 @@ var _hmt = _hmt || [];
 
         .header-logo { height: 82px; width: 82px; opacity: 0.9; filter: brightness(1.2); }
 
-        /* Hero区域 - 图片和文案分离 */
+        /* Hero区域 - 图片铺满全屏，文字在下方 */
         .hero {
             min-height: auto;
             position: relative;
@@ -82,13 +82,13 @@ var _hmt = _hmt || [];
         .hero-slider {
             position: relative;
             width: 100%;
-            height: 45vh;
-            min-height: 300px;
+            height: 70vh;
+            min-height: 400px;
         }
         .hero-slide {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             opacity: 0; transition: opacity 2s ease;
-            background-size: contain; background-position: center; background-repeat: no-repeat;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
         }
         .hero-slide.active { opacity: 1; }
         .hero-slide:nth-child(1) { background-image: url('images/page010_img02.jpeg'); }
@@ -888,6 +888,13 @@ var _hmt = _hmt || [];
             color: var(--gray);
             letter-spacing: 1px;
         }
+        .beian-link {
+            color: var(--gray);
+            text-decoration: underline;
+        }
+        .beian-link:hover {
+            color: var(--gold);
+        }
 
         /* PC端适配 */
         @media screen and (min-width: 1024px) {
@@ -906,18 +913,18 @@ var _hmt = _hmt || [];
                 width: 60px;
             }
 
-            /* Hero区域 - PC端左右布局 */
+            /* Hero区域 - PC端图片在上，文字在下 */
             .hero {
-                flex-direction: row;
-                min-height: 100vh;
+                flex-direction: column;
+                min-height: auto;
                 padding-top: 100px;
             }
             .hero-slider {
-                width: 60%;
-                height: calc(100vh - 100px);
+                width: 100%;
+                height: 70vh;
             }
             .hero-content {
-                width: 40%;
+                width: 100%;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
@@ -1235,7 +1242,7 @@ var _hmt = _hmt || [];
     <!-- 底部关于链接 -->
     <footer class="mobile-footer">
         <a href="about.html" class="about-link">关于無界</a>
-        <p class="copyright">@無界茶台 版权所有 吉ICP备2026002947号-1</p>
+        <p class="copyright">@無界茶台 版权所有 <a href="http://beian.miit.gov.cn" target="_blank" class="beian-link">吉ICP备2026002947号-1</a></p>
     </footer>
 
     <script>
