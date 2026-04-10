@@ -862,17 +862,10 @@ var _hmt = _hmt || [];
 
         /* 底部关于链接 */
         .mobile-footer {
-            padding: 30px 24px calc(120px + var(--safe-bottom));
+            padding: 30px 24px calc(140px + var(--safe-bottom));
             text-align: center;
             background: var(--black);
             border-top: 1px solid var(--gray-dark);
-        }
-        .footer-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
         }
         .about-link {
             display: inline-block;
@@ -884,12 +877,13 @@ var _hmt = _hmt || [];
             border: 1px solid var(--gold);
             border-radius: 20px;
             transition: all 0.3s ease;
+            margin-bottom: 16px;
         }
         .about-link:hover {
             background: var(--gold);
             color: var(--black);
         }
-        .copyright-inline {
+        .copyright {
             font-size: 11px;
             color: var(--gray);
             letter-spacing: 1px;
@@ -990,7 +984,7 @@ var _hmt = _hmt || [];
 
             /* 底部 */
             .mobile-footer {
-                padding: 30px 60px calc(80px + var(--safe-bottom));
+                padding: 30px 60px calc(100px + var(--safe-bottom));
             }
 
             /* 隐藏移动端提示 */
@@ -1240,10 +1234,8 @@ var _hmt = _hmt || [];
 
     <!-- 底部关于链接 -->
     <footer class="mobile-footer">
-        <div class="footer-row">
-            <a href="about.html" class="about-link">关于無界</a>
-            <span class="copyright-inline">@無界茶台 版权所有 吉ICP备2026002947号-1</span>
-        </div>
+        <a href="about.html" class="about-link">关于無界</a>
+        <p class="copyright">@無界茶台 版权所有 吉ICP备2026002947号-1</p>
     </footer>
 
     <script>
