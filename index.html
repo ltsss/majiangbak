@@ -362,10 +362,13 @@ var _hmt = _hmt || [];
         }
         .brand-container { 
             padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
         }
         .brand-image { 
-            position: relative; 
-            margin-bottom: 32px;
+            position: relative;
+            flex-shrink: 0;
         }
         .brand-image::before { 
             content: ''; 
@@ -380,8 +383,14 @@ var _hmt = _hmt || [];
         }
         .brand-image img { 
             width: 100%; 
-            height: auto; 
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
             display: block;
+            border-radius: 4px;
+        }
+        .brand-content {
+            flex: 1;
         }
         .brand-content h2 { 
             font-family: 'Noto Serif SC', serif;
@@ -1122,16 +1131,25 @@ var _hmt = _hmt || [];
             /* 品牌介绍 - PC端左右布局 */
             .brand-container {
                 flex-direction: row;
+                align-items: center;
                 max-width: 1200px;
                 margin: 0 auto;
                 padding: 0 60px;
                 gap: 60px;
             }
             .brand-image {
-                width: 50%;
+                width: 45%;
+            }
+            .brand-image img {
+                max-height: 500px;
             }
             .brand-content {
-                width: 50%;
+                width: 55%;
+                text-align: left;
+            }
+            .brand-content h2,
+            .brand-quote,
+            .brand-text {
                 text-align: left;
             }
 
