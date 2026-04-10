@@ -1040,19 +1040,22 @@ var _hmt = _hmt || [];
                 height: 50vh;
                 min-height: 300px;
             }
-            
-            /* 客户心声 - 手机端保持横向滚动 */
+
+            /* 客户心声 - 手机端一屏显示1.5个，可右滑浏览 */
             .testimonials-section {
                 width: 100vw;
                 margin-left: calc(-50vw + 50%);
             }
             .testimonials-track {
                 display: flex;
-                width: 100vw;
+                width: auto;
+                padding: 0 16px;
+                gap: 12px;
             }
             .testimonial-card {
-                flex: 0 0 calc(100vw / 3);
-                width: calc(100vw / 3);
+                flex: 0 0 calc((100vw - 48px) / 1.5);
+                width: calc((100vw - 48px) / 1.5);
+                border-radius: 4px;
             }
         }
     </style>
