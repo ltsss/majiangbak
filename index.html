@@ -1032,6 +1032,29 @@ var _hmt = _hmt || [];
                 padding: 0 40px;
             }
         }
+
+        /* 手机端适配 */
+        @media screen and (max-width: 767px) {
+            /* Hero区域 - 手机端图片高度调整 */
+            .hero-slider {
+                height: 50vh;
+                min-height: 300px;
+            }
+            
+            /* 客户心声 - 手机端保持横向滚动 */
+            .testimonials-section {
+                width: 100vw;
+                margin-left: calc(-50vw + 50%);
+            }
+            .testimonials-track {
+                display: flex;
+                width: 100vw;
+            }
+            .testimonial-card {
+                flex: 0 0 calc(100vw / 3);
+                width: calc(100vw / 3);
+            }
+        }
     </style>
 <script>
 var _hmt = _hmt || [];
