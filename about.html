@@ -125,6 +125,26 @@
             font-weight: 500;
         }
 
+        /* 图文左右布局 */
+        .brand-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .brand-image {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .brand-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .brand-content {
+            flex: 1;
+        }
+
         /* 数据展示 */
         .stats-grid {
             display: grid;
@@ -237,6 +257,26 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* PC端适配 */
+        @media screen and (min-width: 768px) {
+            .main-content {
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+            .brand-intro {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 40px;
+            }
+            .brand-image {
+                width: 45%;
+                flex-shrink: 0;
+            }
+            .brand-content {
+                width: 55%;
+            }
+        }
     </style>
 <script>
 var _hmt = _hmt || [];
@@ -266,21 +306,27 @@ var _hmt = _hmt || [];
         <!-- 品牌简介 -->
         <section class="section fade-in">
             <h2 class="section-title">品牌实力</h2>
-            <p class="section-text">
-                無界茶台隶属于<strong>珲春云序智联信息科技有限公司</strong>，是一家专注于高端茶空间定制的品牌管理企业。公司经营范围涵盖品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务。
-            </p>
-            <p class="section-text">
-                我们拥有<strong>浙江台州10万平方米的生产基地</strong>，配备先进的生产设备与精湛的工艺技术，致力于为客户提供从设计到交付的一站式高端定制服务。
-            </p>
-            
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number">10万+</div>
-                    <div class="stat-label">平方米生产基地</div>
+            <div class="brand-intro">
+                <div class="brand-image">
+                    <img src="images/page004_img02.jpeg" alt="無界茶台工艺">
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number">50-60天</div>
-                    <div class="stat-label">精工定制周期</div>
+                <div class="brand-content">
+                    <p class="section-text">
+                        無界茶台隶属于<strong>珲春云序智联信息科技有限公司</strong>，是一家专注于高端茶空间定制的品牌管理企业。公司经营范围涵盖品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务。
+                    </p>
+                    <p class="section-text">
+                        我们拥有<strong>浙江台州10万平方米的生产基地</strong>，配备先进的生产设备与精湛的工艺技术，致力于为客户提供从设计到交付的一站式高端定制服务。
+                    </p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">10万+</div>
+                            <div class="stat-label">平方米生产基地</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50-60天</div>
+                            <div class="stat-label">精工定制周期</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
