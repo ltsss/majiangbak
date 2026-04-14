@@ -277,6 +277,33 @@
                 width: 55%;
             }
         }
+
+        /* 右下角悬浮客服图标 */
+        .customer-service-icon {
+            position: fixed;
+            bottom: calc(20px + var(--safe-bottom));
+            right: 16px;
+            z-index: 1001;
+            width: 82px;
+            height: 82px;
+            background: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+        }
+        .customer-service-icon:active {
+            transform: scale(0.92);
+        }
+        .customer-service-icon img {
+            width: 82px;
+            height: 82px;
+            object-fit: contain;
+        }
     </style>
 <script>
 var _hmt = _hmt || [];
@@ -292,7 +319,7 @@ var _hmt = _hmt || [];
     <!-- 顶部导航 -->
     <header class="mobile-header">
         <img src="images/logo.png" alt="無界" class="header-logo">
-        <a href="mobile.html" class="back-btn">返回</a>
+        <a href="/" class="back-btn">返回</a>
     </header>
 
     <!-- 主内容 -->
@@ -419,6 +446,11 @@ var _hmt = _hmt || [];
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
+    <!-- 右下角悬浮客服图标 -->
+    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon">
+        <img src="images/kefu.png" alt="客服">
+    </a>
+
     <script src="js/tracking.js"></script>
 </body>
 </html>
