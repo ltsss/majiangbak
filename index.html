@@ -259,6 +259,18 @@ var _hmt = _hmt || [];
             border-radius: 4px;
             overflow: hidden;
             position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .product-card:active {
+            transform: translateY(-2px);
         }
         .product-image-wrap { 
             position: relative; 
@@ -1125,7 +1137,7 @@ var _hmt = _hmt || [];
             <h2 class="section-title">臻选系列</h2>
         </div>
         <div class="product-list">
-            <div class="product-card fade-in">
+            <a href="product-linhe.html" class="product-card fade-in">
                 <div class="product-image-wrap">
                     <img src="images/chatai1.jpeg" alt="林壑">
                     <span class="product-tag-corner">人气</span>
@@ -1137,11 +1149,11 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥10,800</span>
                         <span class="price-current">¥7,500<span class="price-unit">起</span></span>
                     </div>
-                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
+                    <span class="product-book-btn" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
                 </div>
-            </div>
+            </a>
 
-            <div class="product-card fade-in">
+            <a href="product-shiyi.html" class="product-card fade-in">
                 <div class="product-image-wrap">
                     <img src="images/chatai2.jpeg" alt="诗意">
                     <span class="product-tag-corner">创新</span>
@@ -1153,11 +1165,11 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥18,000</span>
                         <span class="price-current">¥9,800<span class="price-unit">起</span></span>
                     </div>
-                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
+                    <span class="product-book-btn" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
                 </div>
-            </div>
+            </a>
 
-            <div class="product-card fade-in">
+            <a href="product-chaoran.html" class="product-card fade-in">
                 <div class="product-image-wrap">
                     <img src="images/chatai3.jpeg" alt="超然">
                     <span class="product-tag-corner">品味</span>
@@ -1169,11 +1181,11 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥32,800</span>
                         <span class="price-current">¥15,000<span class="price-unit">起</span></span>
                     </div>
-                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
+                    <span class="product-book-btn" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
                 </div>
-            </div>
+            </a>
 
-            <div class="product-card fade-in">
+            <a href="product-jiangshan.html" class="product-card fade-in">
                 <div class="product-image-wrap">
                     <img src="images/chatai4.jpeg" alt="江山">
                     <span class="product-tag-corner">典藏</span>
@@ -1185,9 +1197,41 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥66,000</span>
                         <span class="price-current">¥38,000<span class="price-unit">起</span></span>
                     </div>
-                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
+                    <span class="product-book-btn" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
                 </div>
-            </div>
+            </a>
+
+            <a href="product-yunqi.html" class="product-card fade-in">
+                <div class="product-image-wrap">
+                    <img src="images/page010_img02.jpeg" alt="云起">
+                    <span class="product-tag-corner">新品</span>
+                </div>
+                <div class="product-info">
+                    <h3>观·云起</h3>
+                    <p class="product-desc">编号：CXZ-052,尺寸：2.0-2.8M<br>黑檀木大板+亚克力悬浮桌腿，现代极简设计，如云雾缭绕，轻盈飘逸。</p>
+                    <div class="product-price">
+                        <span class="price-original">商场参考价 ¥28,800</span>
+                        <span class="price-current">¥16,800<span class="price-unit">起</span></span>
+                    </div>
+                    <span class="product-book-btn" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
+                </div>
+            </a>
+
+            <a href="product-yuequan.html" class="product-card fade-in">
+                <div class="product-image-wrap">
+                    <img src="images/page022_img02.jpeg" alt="月泉">
+                    <span class="product-tag-corner">限量</span>
+                </div>
+                <div class="product-info">
+                    <h3>听·月泉</h3>
+                    <p class="product-desc">编号：RD1-068,尺寸：2.4-3.0M<br>红木+青石板茶盘内嵌，流水造型桌腿，仿佛山间清泉，意境悠远。</p>
+                    <div class="product-price">
+                        <span class="price-original">商场参考价 ¥45,800</span>
+                        <span class="price-current">¥22,800<span class="price-unit">起</span></span>
+                    </div>
+                    <span class="product-book-btn" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
+                </div>
+            </a>
         </div>
     </section>
 

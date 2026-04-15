@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="艺·诗意茶桌 - 黑胡桃木纹+复古洞石桌腿，触控智能升降。無界茶台高端定制，科技赋能品质生活。">
+    <title>艺·诗意 | 智能升降茶台 - 無界茶空间</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a45c;
+            --gold-light: #d4b76a;
+            --gold-dark: #b08d4b;
+            --black: #0a0a0a;
+            --black-light: #141414;
+            --black-lighter: #1c1c1c;
+            --gray-dark: #2a2a2a;
+            --gray: #555;
+            --gray-light: #888;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--black);
+            color: #fafafa;
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 顶部导航 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: calc(10px + var(--safe-top)) 20px 10px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.9) 60%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo { height: 50px; width: 50px; opacity: 0.9; }
+        .header-back {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-back::before { content: '←'; font-size: 18px; }
+
+        /* 产品详情 */
+        .product-detail {
+            padding-top: calc(80px + var(--safe-top));
+            padding-bottom: calc(100px + var(--safe-bottom));
+        }
+        
+        /* 图片画廊 */
+        .gallery {
+            position: relative;
+            width: 100%;
+            height: 50vh;
+            min-height: 300px;
+            background: var(--black-light);
+        }
+        .gallery-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-tag {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* 产品信息 */
+        .product-info {
+            padding: 30px 20px;
+        }
+        .product-tag {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .product-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 8px;
+            letter-spacing: 6px;
+        }
+        .product-code {
+            font-size: 12px;
+            color: var(--gray-light);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .product-price-box {
+            background: var(--black-lighter);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            border: 1px solid var(--gray-dark);
+        }
+        .price-original {
+            font-size: 13px;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-bottom: 8px;
+        }
+        .price-current {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 36px;
+            font-weight: 300;
+            color: var(--gold);
+        }
+        .price-unit {
+            font-size: 14px;
+            color: var(--gray-light);
+            margin-left: 4px;
+        }
+
+        /* 产品规格 */
+        .specs-section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .spec-item {
+            background: var(--black-lighter);
+            padding: 16px;
+            border-radius: 4px;
+        }
+        .spec-label {
+            font-size: 11px;
+            color: var(--gray-light);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .spec-value {
+            font-size: 14px;
+            color: #fafafa;
+            font-weight: 400;
+        }
+
+        /* 产品描述 */
+        .description-section {
+            margin-bottom: 30px;
+        }
+        .description-text {
+            font-size: 14px;
+            line-height: 2;
+            color: var(--gray-light);
+            margin-bottom: 16px;
+        }
+        .description-text p {
+            margin-bottom: 12px;
+        }
+
+        /* 智能功能 */
+        .smart-section {
+            margin-bottom: 30px;
+        }
+        .smart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .smart-item {
+            background: linear-gradient(135deg, rgba(201,164,92,0.1) 0%, rgba(201,164,92,0.05) 100%);
+            border: 1px solid rgba(201,164,92,0.2);
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .smart-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .smart-title {
+            font-size: 13px;
+            font-weight: 400;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        .smart-desc {
+            font-size: 11px;
+            color: var(--gray-light);
+        }
+
+        /* 材质特点 */
+        .features-section {
+            margin-bottom: 30px;
+        }
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--black-lighter);
+            padding: 16px;
+            border-radius: 4px;
+        }
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(201,164,92,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .feature-content h4 {
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        .feature-content p {
+            font-size: 12px;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* CTA按钮 */
+        .cta-section {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, var(--black) 0%, transparent 100%);
+            padding: 20px;
+            z-index: 100;
+        }
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 4px;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        /* PC端适配 */
+        @media screen and (min-width: 1024px) {
+            .header {
+                padding: 20px 60px;
+            }
+            .product-detail {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding-top: 100px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+            .gallery {
+                height: 70vh;
+                position: sticky;
+                top: 100px;
+            }
+            .product-info {
+                padding: 0;
+            }
+            .cta-section {
+                position: relative;
+                padding: 0;
+                background: none;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <a href="index.html" class="header-back">返回</a>
+        <img src="images/logo.png" alt="無界" class="header-logo">
+    </header>
+
+    <!-- 产品详情 -->
+    <main class="product-detail">
+        <!-- 图片画廊 -->
+        <div class="gallery">
+            <img src="images/chatai2.jpeg" alt="艺·诗意" class="gallery-main">
+            <span class="gallery-tag">智能创新</span>
+        </div>
+
+        <!-- 产品信息 -->
+        <div class="product-info">
+            <div class="product-tag">COLLECTION · YI SERIES</div>
+            <h1 class="product-name">艺·诗意</h1>
+            <div class="product-code">编号：CXZ-005</div>
+
+            <div class="product-price-box">
+                <div class="price-original">商场参考价 ¥18,000</div>
+                <div class="price-current">¥9,800<span class="price-unit">起</span></div>
+            </div>
+
+            <!-- 产品规格 -->
+            <div class="specs-section">
+                <h2 class="section-title">产品规格</h2>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">尺寸</div>
+                        <div class="spec-value">1.8-2.4M 可选</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">材质</div>
+                        <div class="spec-value">北美黑胡桃木</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">桌腿</div>
+                        <div class="spec-value">复古洞石</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">功能</div>
+                        <div class="spec-value">触控智能升降</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品描述 -->
+            <div class="description-section">
+                <h2 class="section-title">设计理念</h2>
+                <div class="description-text">
+                    <p>「诗意」将传统茶文化与智能科技完美融合。黑胡桃木的温润质感与复古洞石的粗犷纹理形成独特对话，触控智能升降系统让茶桌随心而动。</p>
+                    <p>无论是商务会谈还是私人品茗，一键调节高度，轻松切换场景。颜值与实用兼备，科技赋能品质生活。</p>
+                </div>
+            </div>
+
+            <!-- 智能功能 -->
+            <div class="smart-section">
+                <h2 class="section-title">智能功能</h2>
+                <div class="smart-grid">
+                    <div class="smart-item">
+                        <div class="smart-icon">↕️</div>
+                        <div class="smart-title">电动升降</div>
+                        <div class="smart-desc">60-110cm无级调节</div>
+                    </div>
+                    <div class="smart-item">
+                        <div class="smart-icon">👆</div>
+                        <div class="smart-title">触控操作</div>
+                        <div class="smart-desc">一键升降记忆</div>
+                    </div>
+                    <div class="smart-item">
+                        <div class="smart-icon">⚡</div>
+                        <div class="smart-title">静音电机</div>
+                        <div class="smart-desc">低于40分贝</div>
+                    </div>
+                    <div class="smart-item">
+                        <div class="smart-icon">🔒</div>
+                        <div class="smart-title">安全锁定</div>
+                        <div class="smart-desc">遇阻自动停止</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 材质特点 -->
+            <div class="features-section">
+                <h2 class="section-title">材质特点</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">木</div>
+                        <div class="feature-content">
+                            <h4>北美黑胡桃木</h4>
+                            <p>进口FAS级黑胡桃，纹理优美，色泽沉稳</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">石</div>
+                        <div class="feature-content">
+                            <h4>复古洞石桌腿</h4>
+                            <p>天然洞石材质，粗犷质感，稳固承重</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">智</div>
+                        <div class="feature-content">
+                            <h4>智能升降系统</h4>
+                            <p>德国进口电机，5年质保，静音耐用</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="cta-button">咨询定制</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
