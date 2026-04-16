@@ -339,6 +339,51 @@ var _hmt = _hmt || [];
         
         return true;
     };
+    
+    // 客服链接处理 - 手机跳转，PC/平板显示二维码
+    window.openKefu = function() {
+        // 记录点击
+        trackKefuClick('客服按钮');
+        
+        // 判断设备类型
+        const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
+        if (isMobile) {
+            // 手机端：直接跳转微信客服
+            window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank');
+        } else {
+            // PC/平板：显示二维码弹窗
+            showQRCodeModal();
+        }
+        
+        return false;
+    };
+    
+    // 显示二维码弹窗
+    function showQRCodeModal() {
+        // 创建弹窗
+        const modal = document.createElement('div');
+        modal.id = 'kefu-qrcode-modal';
+        modal.innerHTML = `
+            <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; justify-content: center; align-items: center;">
+                <div style="background: #fff; padding: 30px; border-radius: 8px; text-align: center; max-width: 90%; position: relative;">
+                    <button onclick="closeQRCodeModal()" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+                    <h3 style="margin-bottom: 20px; color: #333;">扫码联系客服</h3>
+                    <img src="images/kefu-qrcode.png" alt="客服二维码" style="width: 300px; height: 300px; display: block; margin: 0 auto;">
+                    <p style="margin-top: 15px; color: #666; font-size: 14px;">使用微信扫一扫添加客服</p>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    
+    // 关闭二维码弹窗
+    function closeQRCodeModal() {
+        const modal = document.getElementById('kefu-qrcode-modal');
+        if (modal) {
+            modal.remove();
+        }
+    }
 })();
 </script>
 </head>
@@ -474,7 +519,7 @@ var _hmt = _hmt || [];
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
     <!-- 右下角悬浮客服图标 -->
-    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="if(!trackKefuClick('公司介绍'))return false;_hmt.push(['_trackEvent', '客服', '点击', '公司介绍', 1]);return true;">
+    <a href="#" class="customer-service-icon" onclick="openKefu(); return false;">
         <img src="images/kefu.png" alt="客服">
     </a>
 
