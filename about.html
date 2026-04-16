@@ -447,7 +447,7 @@ var _hmt = _hmt || [];
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
     <!-- 右下角悬浮客服图标 -->
-    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="_hmt.push(['_trackEvent', '客服', '点击', '公司介绍', 1]);">
+    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');_hmt.push(['_trackEvent', '客服', '点击', '公司介绍', 1]);return true;">
         <img src="images/kefu.png" alt="客服">
     </a>
 
