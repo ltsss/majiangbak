@@ -313,6 +313,33 @@ var _hmt = _hmt || [];
  var s = document.getElementsByTagName("script")[0]; 
  s.parentNode.insertBefore(hm, s);
 })();
+
+// 客服点击统计（去重）
+(function() {
+    const TRACK_API = 'https://www.wujietea.com/track';
+    const clickedButtons = new Set();
+    
+    window.trackKefuClick = function(buttonName) {
+        // 检查是否已点击过
+        if (clickedButtons.has(buttonName)) {
+            return false;
+        }
+        clickedButtons.add(buttonName);
+        
+        // 发送到统计服务器
+        fetch(TRACK_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                button: buttonName,
+                page: window.location.pathname,
+                referrer: document.referrer
+            })
+        }).catch(err => console.error('Track error:', err));
+        
+        return true;
+    };
+})();
 </script>
 </head>
 <body>
@@ -447,7 +474,7 @@ var _hmt = _hmt || [];
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
     <!-- 右下角悬浮客服图标 -->
-    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');_hmt.push(['_trackEvent', '客服', '点击', '公司介绍', 1]);return true;">
+    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="if(!trackKefuClick('公司介绍'))return false;_hmt.push(['_trackEvent', '客服', '点击', '公司介绍', 1]);return true;">
         <img src="images/kefu.png" alt="客服">
     </a>
 

@@ -7,30 +7,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="description" content="买实木茶台，就选无界茶空间。精选进口黑檀、红木等名贵木材，手工打磨，保留原木天然纹理。支持1对1私人定制，为您打造独一无二的禅意茶空间。现联系享免费设计方案。">
-    <meta name="keywords" content="实木茶台定制,原木茶桌,高端功夫茶台,茶室家具定制,黑檀木茶台,红木茶桌,新中式茶台">
-    <meta name="author" content="無界茶空间">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="高端实木茶台定制_原木大板茶桌价格_無界茶空间">
-    <meta property="og:description" content="精选进口黑檀、红木等名贵木材，手工打磨，1对1私人定制，打造独一无二的禅意茶空间">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.wujie-tea.com">
-    <meta property="og:image" content="https://www.wujie-tea.com/images/logo.png">
-    <link rel="canonical" href="https://www.wujie-tea.com/">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "無界茶空间",
-        "url": "https://www.wujie-tea.com",
-        "logo": "https://www.wujie-tea.com/images/logo.png",
-        "description": "专注高端实木茶台定制，精选进口黑檀、红木等名贵木材",
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "客服",
-            "availableLanguage": "Chinese"
-        }
-    }
-    </script>
+    <meta name="keywords" content="实木茶台定制,原木茶桌,高端功夫茶台,茶室家具定制">
     <title>高端实木茶台定制_原木大板茶桌价格_无界茶空间-匠心打造东方美学</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <script>
@@ -40,6 +17,33 @@ var _hmt = _hmt || [];
  hm.src = "https://hm.baidu.com/hm.js?43be42a7518f26916888bf1011c92ca1";
  var s = document.getElementsByTagName("script")[0]; 
  s.parentNode.insertBefore(hm, s);
+})();
+
+// 客服点击统计（去重）
+(function() {
+    const TRACK_API = 'https://www.wujietea.com/track';
+    const clickedButtons = new Set();
+    
+    window.trackKefuClick = function(buttonName) {
+        // 检查是否已点击过
+        if (clickedButtons.has(buttonName)) {
+            return false;
+        }
+        clickedButtons.add(buttonName);
+        
+        // 发送到统计服务器
+        fetch(TRACK_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                button: buttonName,
+                page: window.location.pathname,
+                referrer: document.referrer
+            })
+        }).catch(err => console.error('Track error:', err));
+        
+        return true;
+    };
 })();
 </script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap" rel="stylesheet">
@@ -282,18 +286,6 @@ var _hmt = _hmt || [];
             border-radius: 4px;
             overflow: hidden;
             position: relative;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-decoration: none;
-            display: block;
-            color: inherit;
-        }
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .product-card:active {
-            transform: translateY(-2px);
         }
         .product-image-wrap { 
             position: relative; 
@@ -1108,11 +1100,11 @@ var _hmt = _hmt || [];
 <body>
     <!-- 顶部导航 -->
     <header class="mobile-header">
-        <img src="images/logo.png" alt="無界茶空间-logo" class="header-logo">
+        <img src="images/logo.png" alt="無界" class="header-logo">
     </header>
 
     <!-- 右上角客服图标 -->
-    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');_hmt.push(['_trackEvent', '客服', '点击', '右上角图标', 1]);return true;">
+    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="customer-service-icon" onclick="if(!trackKefuClick('右上角图标'))return false;_hmt.push(['_trackEvent', '客服', '点击', '右上角图标', 1]);return true;">
         <img src="images/kefu.png" alt="客服">
     </a>
 
@@ -1160,9 +1152,9 @@ var _hmt = _hmt || [];
             <h2 class="section-title">臻选系列</h2>
         </div>
         <div class="product-list">
-            <a href="product-linhe.html" class="product-card fade-in">
+            <div class="product-card fade-in">
                 <div class="product-image-wrap">
-                    <img src="images/chatai1.jpeg" alt="悦·林壑茶桌-结疤白象木纹配爵士白大理石-無界茶空间">
+                    <img src="images/chatai1.jpeg" alt="林壑">
                     <span class="product-tag-corner">人气</span>
                 </div>
                 <div class="product-info">
@@ -1172,13 +1164,13 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥10,800</span>
                         <span class="price-current">¥7,500<span class="price-unit">起</span></span>
                     </div>
-                    <span class="product-book-btn" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
+                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
                 </div>
-            </a>
+            </div>
 
-            <a href="product-shiyi.html" class="product-card fade-in">
+            <div class="product-card fade-in">
                 <div class="product-image-wrap">
-                    <img src="images/chatai2.jpeg" alt="艺·诗意茶桌-黑胡桃木纹智能升降茶台-無界茶空间">
+                    <img src="images/chatai2.jpeg" alt="诗意">
                     <span class="product-tag-corner">创新</span>
                 </div>
                 <div class="product-info">
@@ -1188,13 +1180,13 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥18,000</span>
                         <span class="price-current">¥9,800<span class="price-unit">起</span></span>
                     </div>
-                    <span class="product-book-btn" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
+                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
                 </div>
-            </a>
+            </div>
 
-            <a href="product-chaoran.html" class="product-card fade-in">
+            <div class="product-card fade-in">
                 <div class="product-image-wrap">
-                    <img src="images/chatai3.jpeg" alt="永·超然茶桌-柚木纹新中式禅意茶台-無界茶空间">
+                    <img src="images/chatai3.jpeg" alt="超然">
                     <span class="product-tag-corner">品味</span>
                 </div>
                 <div class="product-info">
@@ -1204,13 +1196,13 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥32,800</span>
                         <span class="price-current">¥15,000<span class="price-unit">起</span></span>
                     </div>
-                    <span class="product-book-btn" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
+                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
                 </div>
-            </a>
+            </div>
 
-            <a href="product-jiangshan.html" class="product-card fade-in">
+            <div class="product-card fade-in">
                 <div class="product-image-wrap">
-                    <img src="images/chatai4.jpeg" alt="隐·江山茶桌-橡木纹普拉达大理石奢华茶台-無界茶空间">
+                    <img src="images/chatai4.jpeg" alt="江山">
                     <span class="product-tag-corner">典藏</span>
                 </div>
                 <div class="product-info">
@@ -1220,41 +1212,9 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥66,000</span>
                         <span class="price-current">¥38,000<span class="price-unit">起</span></span>
                     </div>
-                    <span class="product-book-btn" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
+                    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="product-book-btn" onclick="_hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</a>
                 </div>
-            </a>
-
-            <a href="product-yunqi.html" class="product-card fade-in">
-                <div class="product-image-wrap">
-                    <img src="images/chatai5.jpeg" alt="观·云起茶桌-黑檀木大板亚克力悬浮茶台-無界茶空间">
-                    <span class="product-tag-corner">新品</span>
-                </div>
-                <div class="product-info">
-                    <h3>观·云起</h3>
-                    <p class="product-desc">编号：RD1-041,尺寸：2.0-2.8M<br>黑檀木大板+亚克力悬浮桌腿，现代极简设计，如云雾缭绕，轻盈飘逸。</p>
-                    <div class="product-price">
-                        <span class="price-original">商场参考价 ¥28,800</span>
-                        <span class="price-current">¥16,800<span class="price-unit">起</span></span>
-                    </div>
-                    <span class="product-book-btn" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
-                </div>
-            </a>
-
-            <a href="product-yuequan.html" class="product-card fade-in">
-                <div class="product-image-wrap">
-                    <img src="images/chatai6.jpeg" alt="听·月泉茶桌-红木青石板流水造型限量茶台-無界茶空间">
-                    <span class="product-tag-corner">限量</span>
-                </div>
-                <div class="product-info">
-                    <h3>听·月泉</h3>
-                    <p class="product-desc">编号：CXZ-002,尺寸：2.4-3.0M<br>红木+青石板茶盘内嵌，流水造型桌腿，仿佛山间清泉，意境悠远。</p>
-                    <div class="product-price">
-                        <span class="price-original">商场参考价 ¥45,800</span>
-                        <span class="price-current">¥22,800<span class="price-unit">起</span></span>
-                    </div>
-                    <span class="product-book-btn" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');event.preventDefault(); event.stopPropagation(); window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank'); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]);">即刻臻制</span>
-                </div>
-            </a>
+            </div>
         </div>
     </section>
 
@@ -1348,7 +1308,7 @@ var _hmt = _hmt || [];
     </section>
 
     <!-- 底部固定CTA -->
-    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="floating-cta" id="openModal" onclick="if(sessionStorage.getItem('clickedKefu'))return false;sessionStorage.setItem('clickedKefu','1');_hmt.push(['_trackEvent', '客服', '点击', '底部浮动按钮', 1]);return true;">尊享匠心定制</a>
+    <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="floating-cta" id="openModal" onclick="if(!trackKefuClick('底部浮动按钮'))return false;_hmt.push(['_trackEvent', '客服', '点击', '底部浮动按钮', 1]);return true;">尊享匠心定制</a>
 
     <!-- 底部关于链接 -->
     <footer class="mobile-footer">
