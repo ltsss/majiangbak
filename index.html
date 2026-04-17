@@ -147,13 +147,13 @@ function closeQRCodeModal() {
         .hero-slider {
             position: relative;
             width: 100%;
-            height: calc(100vh - 200px);
-            min-height: calc(100vh - 200px);
+            height: 70vh;
+            min-height: 70vh;
         }
         .hero-slide {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             opacity: 0; transition: opacity 2s ease;
-            background-size: cover; background-position: center; background-repeat: no-repeat;
+            background-size: contain; background-position: center; background-repeat: no-repeat;
         }
         .hero-slide.active { opacity: 1; }
         .hero-slide:nth-child(1) { background-image: url('images/page010_img02.jpeg'); }
@@ -1407,8 +1407,8 @@ function closeQRCodeModal() {
         @media screen and (max-width: 767px) {
             /* Hero区域 - 手机端图片高度调整 */
             .hero-slider {
-                height: calc(100vh - 180px);
-                min-height: calc(100vh - 180px);
+                height: 70vh;
+                min-height: 70vh;
             }
 
             /* 客户心声 - 手机端一屏显示1.5个，可右滑浏览 */
