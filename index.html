@@ -15,7 +15,7 @@ var _hmt = _hmt || [];
 (function() {
  var hm = document.createElement("script");
  hm.src = "https://hm.baidu.com/hm.js?43be42a7518f26916888bf1011c92ca1";
- var s = document.getElementsByTagName("script")[0]; 
+ var s = document.getElementsByTagName("script")[0];
  s.parentNode.insertBefore(hm, s);
 })();
 
@@ -23,14 +23,14 @@ var _hmt = _hmt || [];
 (function() {
     const TRACK_API = 'https://www.wujietest.com/track';
     const clickedButtons = new Set();
-    
+
     window.trackKefuClick = function(buttonName) {
         // 检查是否已点击过
         if (clickedButtons.has(buttonName)) {
             return false;
         }
         clickedButtons.add(buttonName);
-        
+
         // 发送到统计服务器
         fetch(TRACK_API, {
             method: 'POST',
@@ -41,7 +41,7 @@ var _hmt = _hmt || [];
                 referrer: document.referrer
             })
         }).catch(err => console.error('Track error:', err));
-        
+
         return true;
     };
 })();
@@ -50,10 +50,10 @@ var _hmt = _hmt || [];
 window.openKefu = function() {
     // 记录点击
     trackKefuClick('客服按钮');
-    
+
     // 判断设备类型
     const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    
+
     if (isMobile) {
         // 手机端：直接跳转微信客服
         window.open('https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1', '_blank');
@@ -61,7 +61,7 @@ window.openKefu = function() {
         // PC/平板：显示二维码弹窗
         showQRCodeModal();
     }
-    
+
     return false;
 };
 
@@ -206,69 +206,114 @@ function closeQRCodeModal() {
             border-radius: 2px;
         }
 
+        /* Hero区域CTA按钮 */
+        .hero-cta-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 24px;
+            width: fit-content;
+            background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .hero-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 164, 92, 0.4);
+        }
+
+        /* 过电文字效果 */
+        .electric-text {
+            position: relative;
+            overflow: hidden;
+        }
+        .electric-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            animation: electric-shock 2s infinite;
+        }
+        @keyframes electric-shock {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
         /* 品牌介绍 */
-        .brand-section { 
-            padding: 80px 0; 
-            background: var(--black); 
-            position: relative; 
+        .brand-section {
+            padding: 80px 0;
+            background: var(--black);
+            position: relative;
         }
-        .brand-section::before { 
-            content: ''; 
-            position: absolute; 
-            top: 40px; 
-            left: 50%; 
-            transform: translateX(-50%); 
-            width: 1px; 
-            height: 40px; 
-            background: linear-gradient(to bottom, var(--gold), transparent); 
-            opacity: 0.3; 
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            opacity: 0.3;
         }
-        .section-header { 
-            text-align: center; 
+        .section-header {
+            text-align: center;
             margin-bottom: 48px;
             padding: 0 16px;
         }
         .testimonials-section .section-header {
             padding: 0 16px;
         }
-        .section-tag { 
-            font-size: 10px; 
-            letter-spacing: 4px; 
-            color: var(--gold); 
-            margin-bottom: 12px; 
-            display: block; 
-            text-transform: uppercase; 
-            font-weight: 300; 
+        .section-tag {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+            font-weight: 300;
         }
-        .section-title { 
+        .section-title {
             font-family: 'Noto Serif SC', serif;
             font-size: clamp(28px, 8vw, 36px);
-            font-weight: 300; 
-            letter-spacing: 6px; 
+            font-weight: 300;
+            letter-spacing: 6px;
         }
-        .brand-container { 
+        .brand-container {
             padding: 0 20px;
             display: flex;
             flex-direction: column;
             gap: 32px;
         }
-        .brand-image { 
+        .brand-image {
             position: relative;
             flex-shrink: 0;
         }
-        .brand-image::before { 
-            content: ''; 
-            position: absolute; 
-            top: -10px; 
-            left: -10px; 
-            right: 10px; 
-            bottom: 10px; 
-            border: 1px solid var(--gold); 
-            opacity: 0.15; 
-            z-index: -1; 
+        .brand-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--gold);
+            opacity: 0.15;
+            z-index: -1;
         }
-        .brand-image img { 
-            width: 100%; 
+        .brand-image img {
+            width: 100%;
             height: auto;
             max-height: 400px;
             object-fit: cover;
@@ -278,49 +323,49 @@ function closeQRCodeModal() {
         .brand-content {
             flex: 1;
         }
-        .brand-content h2 { 
+        .brand-content h2 {
             font-family: 'Noto Serif SC', serif;
             font-size: clamp(24px, 6vw, 28px);
-            font-weight: 300; 
-            margin-bottom: 24px; 
-            letter-spacing: 4px; 
+            font-weight: 300;
+            margin-bottom: 24px;
+            letter-spacing: 4px;
             text-align: center;
         }
         .brand-content h2 span { color: var(--gold); font-weight: 500; }
-        .brand-quote { 
+        .brand-quote {
             font-family: 'Noto Serif SC', serif;
-            font-size: 18px; 
-            line-height: 1.8; 
-            color: #fafafa; 
-            margin-bottom: 24px; 
-            font-weight: 300; 
+            font-size: 18px;
+            line-height: 1.8;
+            color: #fafafa;
+            margin-bottom: 24px;
+            font-weight: 300;
             letter-spacing: 1px;
             text-align: center;
         }
-        .brand-text { 
-            font-size: 14px; 
-            line-height: 1.9; 
-            color: var(--gray-light); 
-            margin-bottom: 16px; 
+        .brand-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--gray-light);
+            margin-bottom: 16px;
             font-weight: 300;
             text-align: center;
         }
 
         /* 产品展示 - 卡片式 */
-        .products-section { 
-            padding: 80px 0; 
-            background: var(--black-light); 
-            position: relative; 
+        .products-section {
+            padding: 80px 0;
+            background: var(--black-light);
+            position: relative;
         }
-        .products-section::before { 
-            content: ''; 
-            position: absolute; 
-            top: 0; 
-            left: 0; 
-            right: 0; 
-            height: 1px; 
-            background: linear-gradient(90deg, transparent, var(--gold), transparent); 
-            opacity: 0.2; 
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.2;
         }
         .product-list {
             padding: 0 16px;
@@ -332,32 +377,32 @@ function closeQRCodeModal() {
             overflow: hidden;
             position: relative;
         }
-        .product-image-wrap { 
-            position: relative; 
+        .product-image-wrap {
+            position: relative;
             overflow: hidden;
             aspect-ratio: 4/3;
         }
-        .product-image-wrap img { 
-            width: 100%; 
+        .product-image-wrap img {
+            width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block; 
+            display: block;
         }
-        .product-tag-corner { 
-            position: absolute; 
-            top: 16px; 
-            left: 0; 
-            background: var(--gold); 
-            color: var(--black); 
-            padding: 8px 16px; 
-            font-size: 10px; 
-            font-weight: 600; 
-            letter-spacing: 2px; 
-            text-transform: uppercase; 
-            z-index: 10; 
+        .product-tag-corner {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 16px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 10;
         }
-        .product-info { 
-            padding: 20px; 
+        .product-info {
+            padding: 20px;
             position: relative;
         }
         .product-book-btn {
@@ -379,66 +424,66 @@ function closeQRCodeModal() {
             transform: scale(0.95);
             background: var(--gold-light);
         }
-        .product-info h3 { 
+        .product-info h3 {
             font-family: 'Noto Serif SC', serif;
-            font-size: 22px; 
-            font-weight: 400; 
-            margin-bottom: 12px; 
-            letter-spacing: 4px; 
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: 4px;
         }
-        .product-desc { 
-            font-size: 13px; 
-            color: var(--gray-light); 
-            line-height: 1.8; 
-            margin-bottom: 16px; 
-            font-weight: 300; 
+        .product-desc {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-weight: 300;
         }
-        .product-price { 
+        .product-price {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            margin-bottom: 20px; 
-            padding-bottom: 20px; 
-            border-bottom: 1px solid var(--gray-dark); 
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-dark);
         }
-        .price-original { 
-            font-size: 12px; 
-            color: var(--gray); 
-            text-decoration: line-through; 
-            font-weight: 300; 
+        .price-original {
+            font-size: 12px;
+            color: var(--gray);
+            text-decoration: line-through;
+            font-weight: 300;
         }
-        .price-current { 
+        .price-current {
             font-family: 'Noto Serif SC', serif;
-            font-size: 32px; 
-            font-weight: 300; 
-            color: var(--gold); 
-            letter-spacing: 1px; 
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 1px;
         }
-        .price-unit { 
-            font-size: 12px; 
-            color: var(--gray-light); 
-            margin-left: 2px; 
-            font-weight: 300; 
+        .price-unit {
+            font-size: 12px;
+            color: var(--gray-light);
+            margin-left: 2px;
+            font-weight: 300;
         }
-        .btn-outline { 
+        .btn-outline {
             display: block;
             width: 100%;
-            padding: 14px; 
-            border: 1px solid var(--gold); 
-            color: var(--gold); 
-            font-size: 13px; 
-            letter-spacing: 3px; 
-            text-decoration: none; 
+            padding: 14px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-decoration: none;
             text-align: center;
-            background: transparent; 
+            background: transparent;
             border-radius: 2px;
         }
 
         /* 流程 - 横向滑动 */
-        .process-section { 
-            padding: 80px 0; 
-            background: var(--black); 
-            position: relative; 
+        .process-section {
+            padding: 80px 0;
+            background: var(--black);
+            position: relative;
         }
         .process-scroll {
             overflow-x: auto;
@@ -447,41 +492,41 @@ function closeQRCodeModal() {
             scrollbar-width: none;
         }
         .process-scroll::-webkit-scrollbar { display: none; }
-        .process-steps { 
-            display: flex; 
+        .process-steps {
+            display: flex;
             gap: 12px;
             min-width: max-content;
         }
-        .process-step { 
+        .process-step {
             flex: 0 0 140px;
-            text-align: center; 
+            text-align: center;
             padding: 20px 16px;
             background: var(--black-lighter);
             border-radius: 4px;
             border: 1px solid var(--gray-dark);
         }
-        .step-number { 
+        .step-number {
             font-family: 'Noto Serif SC', serif;
-            font-size: 12px; 
-            font-weight: 300; 
-            color: var(--gold); 
-            margin-bottom: 12px; 
-            letter-spacing: 2px; 
-            display: inline-block; 
-            padding: 8px 12px; 
-            border: 1px solid rgba(201,164,92,0.2); 
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid rgba(201,164,92,0.2);
         }
-        .step-title { 
-            font-size: 15px; 
-            font-weight: 400; 
-            margin-bottom: 8px; 
-            letter-spacing: 1px; 
+        .step-title {
+            font-size: 15px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
         }
-        .step-desc { 
-            font-size: 12px; 
-            color: var(--gray-light); 
-            line-height: 1.6; 
-            font-weight: 300; 
+        .step-desc {
+            font-size: 12px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            font-weight: 300;
         }
 
         /* 客户评价 */
@@ -560,126 +605,127 @@ function closeQRCodeModal() {
         }
 
         /* CTA区域 */
-        .cta-section { 
-            padding: 80px 20px calc(100px + var(--safe-bottom)); 
-            background: linear-gradient(to bottom, var(--black) 0%, var(--black-light) 100%); 
-            text-align: center; 
-            position: relative; 
+        .cta-section {
+            padding: 80px 20px calc(100px + var(--safe-bottom));
+            background: linear-gradient(to bottom, var(--black) 0%, var(--black-light) 100%);
+            text-align: center;
+            position: relative;
         }
-        .cta-section::before { 
-            content: ''; 
-            position: absolute; 
-            top: 0; 
-            left: 0; 
-            right: 0; 
-            height: 1px; 
-            background: linear-gradient(90deg, transparent, var(--gold), transparent); 
-            opacity: 0.2; 
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.2;
         }
-        .cta-content { 
+        .cta-content {
             max-width: 400px;
             margin: 0 auto;
-            position: relative; 
+            position: relative;
         }
-        .cta-content::before { 
-            content: ''; 
-            position: absolute; 
-            top: -40px; 
-            left: 50%; 
-            transform: translateX(-50%); 
-            width: 1px; 
-            height: 30px; 
-            background: var(--gold); 
-            opacity: 0.3; 
+        .cta-content::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 30px;
+            background: var(--gold);
+            opacity: 0.3;
         }
-        .cta-title { 
+        .cta-title {
             font-family: 'Noto Serif SC', serif;
             font-size: clamp(24px, 7vw, 32px);
-            font-weight: 300; 
-            margin-bottom: 16px; 
-            letter-spacing: 4px; 
+            font-weight: 300;
+            margin-bottom: 16px;
+            letter-spacing: 4px;
         }
-        .cta-subtitle { 
-            font-size: 13px; 
-            color: var(--gray-light); 
-            margin-bottom: 32px; 
-            line-height: 1.8; 
-            font-weight: 300; 
-            letter-spacing: 1px; 
+        .cta-subtitle {
+            font-size: 13px;
+            color: var(--gray-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
         }
-        .cta-form { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 12px; 
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
             margin-bottom: 24px;
         }
-        .cta-form input { 
-            padding: 16px 18px; 
-            background: transparent; 
-            border: 1px solid var(--gray-dark); 
-            color: #fafafa; 
-            font-size: 14px; 
+        .cta-form input {
+            padding: 16px 18px;
+            background: transparent;
+            border: 1px solid var(--gray-dark);
+            color: #fafafa;
+            font-size: 14px;
             border-radius: 2px;
-            letter-spacing: 0.5px; 
+            letter-spacing: 0.5px;
         }
-        .cta-form input:focus { 
-            outline: none; 
-            border-color: var(--gold); 
-            background: rgba(201,164,92,0.03); 
+        .cta-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(201,164,92,0.03);
         }
-        .cta-form input::placeholder { 
-            color: var(--gray); 
-            font-weight: 300; 
+        .cta-form input::placeholder {
+            color: var(--gray);
+            font-weight: 300;
         }
-        .btn-primary { 
+        .btn-primary {
             display: block;
             width: 100%;
-            padding: 18px; 
-            background: var(--gold); 
-            color: var(--black); 
-            font-size: 14px; 
-            font-weight: 500; 
-            letter-spacing: 3px; 
-            text-decoration: none; 
-            border: none; 
+            padding: 18px;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-decoration: none;
+            border: none;
             border-radius: 2px;
-            margin-top: 8px; 
+            margin-top: 8px;
         }
-        .cta-trust { 
-            margin-top: 24px; 
+        .cta-trust {
+            margin-top: 24px;
         }
-        .cta-trust p { 
-            font-size: 12px; 
-            color: var(--gray-light); 
-            letter-spacing: 1px; 
-            font-weight: 300; 
+        .cta-trust p {
+            font-size: 12px;
+            color: var(--gray-light);
+            letter-spacing: 1px;
+            font-weight: 300;
         }
-        .cta-trust span { 
-            color: var(--gold); 
-            font-weight: 500; 
+        .cta-trust span {
+            color: var(--gold);
+            font-weight: 500;
         }
 
         /* 底部固定CTA */
-        .floating-cta { 
-            position: fixed; 
-            bottom: 0; 
-            left: 0; 
-            right: 0; 
-            background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark)); 
-            padding: 16px 20px calc(16px + var(--safe-bottom)); 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            z-index: 999; 
+        .floating-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+            padding: 16px 20px calc(16px + var(--safe-bottom));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
             border: none;
             width: 100%;
-            font-family: 'Noto Serif SC', serif; 
+            font-family: 'Noto Serif SC', serif;
             font-size: 20px;
             font-weight: 700;
             color: var(--black);
             letter-spacing: 6px;
             cursor: pointer;
             text-decoration: none;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
         }
 
         /* 右上角客服图标 */
@@ -707,6 +753,21 @@ function closeQRCodeModal() {
             width: 82px;
             height: 82px;
             object-fit: contain;
+        }
+
+        /* 按钮心跳动画 */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.05); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.05); }
+            70% { transform: scale(1); }
+        }
+        .btn-heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        .btn-heartbeat:hover {
+            animation-play-state: paused;
         }
 
         /* 弹窗样式 */
@@ -964,6 +1025,166 @@ function closeQRCodeModal() {
             background: var(--gold);
             color: var(--black);
         }
+
+        /* CTA按钮心跳动画 */
+        .btn-heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.05); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.05); }
+            40% { transform: scale(1); }
+        }
+        .btn-heartbeat:hover {
+            animation-play-state: paused;
+        }
+
+        /* 关于無界详细内容样式 */
+        .about-detail-section {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 24px;
+        }
+        .about-subtitle {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .about-subtitle::before {
+            content: '';
+            width: 4px;
+            height: 22px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .about-section-text {
+            font-size: 15px;
+            line-height: 2;
+            color: #ccc;
+            margin-bottom: 16px;
+        }
+        .about-section-text strong {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+        .about-brand-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .about-brand-image {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .about-brand-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .about-brand-content {
+            flex: 1;
+        }
+        .about-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .about-stat-item {
+            background: var(--black-light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--gray-dark);
+        }
+        .about-stat-number {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .about-stat-label {
+            font-size: 12px;
+            color: var(--gray-light);
+            letter-spacing: 1px;
+        }
+        .about-craft-list {
+            margin-top: 20px;
+        }
+        .about-craft-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        .about-craft-item:last-child {
+            border-bottom: none;
+        }
+        .about-craft-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(201,164,92,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .about-craft-content h4 {
+            font-size: 15px;
+            color: var(--gold);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .about-craft-content p {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+        .about-company-info {
+            background: var(--black-light);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--gray-dark);
+        }
+        .about-company-name {
+            font-size: 16px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .about-company-detail {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        @media screen and (min-width: 768px) {
+            .about-brand-intro {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 40px;
+            }
+            .about-brand-image {
+                width: 45%;
+                flex-shrink: 0;
+            }
+            .about-brand-content {
+                width: 55%;
+            }
+        }
+
         .copyright {
             font-size: 11px;
             color: var(--gray);
@@ -1137,7 +1358,7 @@ var _hmt = _hmt || [];
 (function() {
  var hm = document.createElement("script");
  hm.src = "https://hm.baidu.com/hm.js?43be42a7518f26916888bf1011c92ca1";
- var s = document.getElementsByTagName("script")[0]; 
+ var s = document.getElementsByTagName("script")[0];
  s.parentNode.insertBefore(hm, s);
 })();
 </script>
@@ -1167,8 +1388,8 @@ var _hmt = _hmt || [];
             <p class="hero-tag">Boutique Tea Space</p>
             <h1 class="hero-title">無界<span>茶台</span></h1>
             <div class="hero-line"></div>
-            <p class="hero-subtitle">只卖高端 · 不做杂货铺<br>为您打造独属的生意“场”！</p>
-
+            <p class="hero-subtitle">只卖高端 · 不做杂货铺<br>为您打造独属的生意"场"！</p>
+            <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', 'Hero区域按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
         </div>
     </section>
 
@@ -1178,15 +1399,119 @@ var _hmt = _hmt || [];
             <span class="section-tag">About</span>
             <h2 class="section-title">关于無界</h2>
         </div>
-        <div class="brand-container">
-            <div class="brand-image fade-in">
-                <img src="images/page004_img02.jpeg" alt="無界茶台工艺">
+
+        <!-- 品牌实力 -->
+        <div class="about-detail-section fade-in">
+            <h3 class="about-subtitle">品牌实力</h3>
+            <div class="about-brand-intro">
+                <div class="about-brand-image">
+                    <img src="images/page004_img02.jpeg" alt="無界茶台工艺">
+                </div>
+                <div class="about-brand-content">
+                    <p class="about-section-text">
+                        <strong>行业地位：国内现代茶台领域专业、高端的制造商</strong>
+                    </p>
+                    <p class="about-section-text">
+                        無界茶台深耕茶空间定制领域多年，凭借卓越的设计能力与精湛的制造工艺，已成为国内现代茶台行业的领军品牌。我们专注高端市场，以专业态度与匠心精神，为每一位客户打造独一无二的茶空间艺术品。
+                    </p>
+                    <p class="about-section-text">
+                        無界茶台隶属于<strong>珲春云序智联信息科技有限公司</strong>，是一家专注于高端茶空间定制的品牌管理企业。公司经营范围涵盖品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务。
+                    </p>
+                    <p class="about-section-text">
+                        我们拥有<strong>浙江台州10万平方米的生产基地</strong>，配备先进的生产设备与精湛的工艺技术，致力于为客户提供从设计到交付的一站式高端定制服务。
+                    </p>
+                    <div class="about-stats-grid">
+                        <div class="about-stat-item">
+                            <div class="about-stat-number">10万+</div>
+                            <div class="about-stat-label">平方米生产基地</div>
+                        </div>
+                        <div class="about-stat-item">
+                            <div class="about-stat-number">50-60天</div>
+                            <div class="about-stat-label">精工定制周期</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="brand-content fade-in">
-                <p class="brand-quote">"潮流引领，质量为基"</p>
-                <p class="brand-text">每一件产品都是潮流与质量的结晶，是传承与创新的对话。</p>
-                <p class="brand-text">無界希望成为您身份地位的第二张名片。通过我们的努力，可以为您打造独属于您自己的生意场。</p>
+        </div>
+
+        <!-- 材质与工艺 -->
+        <div class="about-detail-section fade-in">
+            <h3 class="about-subtitle">材质与工艺</h3>
+            <p class="about-section-text">
+                無界茶台坚持选用全球顶级原材料，融合意大利精湛工艺，每一件产品都经过50-60天的精工细作，确保品质卓越。
+            </p>
+            <div class="about-craft-list">
+                <div class="about-craft-item">
+                    <div class="about-craft-icon">🌳</div>
+                    <div class="about-craft-content">
+                        <h4>欧洲进口榉木框架</h4>
+                        <p>选用欧洲优质榉木，质地坚硬、纹理优美，为茶台提供稳固支撑</p>
+                    </div>
+                </div>
+                <div class="about-craft-item">
+                    <div class="about-craft-icon">🪵</div>
+                    <div class="about-craft-content">
+                        <h4>E0级实木多层板台面</h4>
+                        <p>环保等级达到E0标准，健康无醛，结构稳定不易变形</p>
+                    </div>
+                </div>
+                <div class="about-craft-item">
+                    <div class="about-craft-icon">⛰️</div>
+                    <div class="about-craft-content">
+                        <h4>天然大理石</h4>
+                        <p>精选天然大理石，每一块纹理独一无二，彰显自然之美</p>
+                    </div>
+                </div>
+                <div class="about-craft-item">
+                    <div class="about-craft-icon">🎨</div>
+                    <div class="about-craft-content">
+                        <h4>意大利进口ALPI木皮</h4>
+                        <p>采用意大利ALPI品牌木皮，色彩饱满、质感细腻</p>
+                    </div>
+                </div>
+                <div class="about-craft-item">
+                    <div class="about-craft-icon">✨</div>
+                    <div class="about-craft-content">
+                        <h4>意大利ICA油漆</h4>
+                        <p>使用意大利ICA环保油漆，色泽持久、触感温润</p>
+                    </div>
+                </div>
             </div>
+        </div>
+
+        <!-- 品牌理念 -->
+        <div class="about-detail-section fade-in">
+            <h3 class="about-subtitle">品牌理念</h3>
+            <p class="about-section-text">
+                <strong>"潮流引领，质量为基"</strong>--这是無界茶台始终坚守的品牌理念。
+            </p>
+            <p class="about-section-text">
+                <strong>量身定制，精工细作，打破传统茶台的边界</strong>
+            </p>
+            <p class="about-section-text">
+                在無界，我们相信每一张茶台都应该是独一无二的艺术品。我们拒绝千篇一律的流水线产品，坚持为每一位客户量身定制专属茶台。从选材到工艺，从设计到交付，每一个环节都经过50-60天的精工细作，确保每一件作品都达到艺术品级别的品质标准。
+            </p>
+            <p class="about-section-text">
+                我们打破传统茶台的边界，将现代美学与东方禅意完美融合。无论是材质的搭配、线条的勾勒，还是功能的设计，都力求突破常规，创造出既有文化底蕴又符合现代审美的茶空间作品。
+            </p>
+            <p class="about-section-text">
+                每一件产品都是潮流与质量的结晶，是传承与创新的对话。無界希望成为您身份地位的第二张名片，通过我们的努力，为您打造独属于您自己的生意场。
+            </p>
+            <p class="about-section-text">
+                我们专注高端茶台定制，不做杂货铺。只为追求品质生活的您，提供最具格调的茶空间解决方案。
+            </p>
+        </div>
+
+        <!-- 销售代理 -->
+        <div class="about-detail-section fade-in">
+            <h3 class="about-subtitle">销售代理</h3>
+            <div class="about-company-info">
+                <div class="about-company-name">珲春云序智联信息科技有限公司</div>
+                <div class="about-company-detail">
+                    经营范围：品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务
+                </div>
+            </div>
+            <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '销售代理下方按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
         </div>
     </section>
 
@@ -1209,7 +1534,7 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥10,800</span>
                         <span class="price-current" style="font-size: 15px; color: var(--gold); font-weight: 500; white-space: nowrap;">请添加微信咨询详细价格</span>
                     </div>
-                    <a href="#" class="product-book-btn" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即定制</a>
+                    <a href="#" class="product-book-btn btn-heartbeat" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即询价</a>
                 </div>
             </div>
 
@@ -1225,7 +1550,7 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥18,000</span>
                         <span class="price-current" style="font-size: 15px; color: var(--gold); font-weight: 500; white-space: nowrap;">请添加微信咨询详细价格</span>
                     </div>
-                    <a href="#" class="product-book-btn" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即定制</a>
+                    <a href="#" class="product-book-btn btn-heartbeat" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即询价</a>
                 </div>
             </div>
 
@@ -1241,7 +1566,7 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥32,800</span>
                         <span class="price-current" style="font-size: 15px; color: var(--gold); font-weight: 500; white-space: nowrap;">请添加微信咨询详细价格</span>
                     </div>
-                    <a href="#" class="product-book-btn" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即定制</a>
+                    <a href="#" class="product-book-btn btn-heartbeat" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即询价</a>
                 </div>
             </div>
 
@@ -1257,7 +1582,7 @@ var _hmt = _hmt || [];
                         <span class="price-original">商场参考价 ¥66,000</span>
                         <span class="price-current" style="font-size: 15px; color: var(--gold); font-weight: 500; white-space: nowrap;">请添加微信咨询详细价格</span>
                     </div>
-                    <a href="#" class="product-book-btn" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即定制</a>
+                    <a href="#" class="product-book-btn btn-heartbeat" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '产品区按钮', 1]); return false;">立即询价</a>
                 </div>
             </div>
         </div>
@@ -1299,6 +1624,7 @@ var _hmt = _hmt || [];
                 </div>
             </div>
         </div>
+        <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '尊享定制下方按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
     </section>
 
     <!-- 客户评价 -->
@@ -1353,11 +1679,10 @@ var _hmt = _hmt || [];
     </section>
 
     <!-- 底部固定CTA -->
-    <a href="#" class="floating-cta" id="openModal" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '底部浮动按钮', 1]); return false;">添加微信咨询</a>
+    <a href="#" class="floating-cta electric-text" id="openModal" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '底部浮动按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
 
-    <!-- 底部关于链接 -->
+    <!-- 底部版权 -->
     <footer class="mobile-footer">
-        <a href="about.html" class="about-link">关于無界</a>
         <p class="copyright">@無界茶台 版权所有 <a href="http://beian.miit.gov.cn" target="_blank" class="beian-link">吉ICP备2026002947号-1</a></p>
     </footer>
 
