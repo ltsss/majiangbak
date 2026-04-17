@@ -1044,8 +1044,9 @@ function closeQRCodeModal() {
         /* 价格弹窗样式 */
         .price-popup-overlay {
             position: fixed;
-            bottom: 100px;
-            right: 20px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             z-index: 100000;
             pointer-events: auto;
         }
@@ -1053,9 +1054,9 @@ function closeQRCodeModal() {
             background: var(--black-light);
             border: 1px solid var(--gold);
             border-radius: 12px;
-            padding: 24px 20px;
-            max-width: 320px;
-            width: 280px;
+            padding: 32px 24px;
+            max-width: 360px;
+            width: 320px;
             text-align: center;
             position: relative;
             animation: popupFadeIn 0.3s ease;
