@@ -1041,6 +1041,81 @@ function closeQRCodeModal() {
             animation-play-state: paused;
         }
 
+        /* 价格弹窗样式 */
+        .price-popup-overlay {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            z-index: 100000;
+            pointer-events: auto;
+        }
+        .price-popup-content {
+            background: var(--black-light);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 24px 20px;
+            max-width: 320px;
+            width: 280px;
+            text-align: center;
+            position: relative;
+            animation: popupFadeIn 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes popupFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .price-popup-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--gray-light);
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .price-popup-close:hover {
+            color: var(--gold);
+        }
+        .price-popup-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .price-popup-desc {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        .price-popup-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .price-popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 164, 92, 0.4);
+        }
+
         /* 关于無界详细内容样式 */
         .about-detail-section {
             max-width: 1200px;
@@ -1718,6 +1793,63 @@ var _hmt = _hmt || [];
         // const productModel = document.getElementById('productModel');
 
         // 弹窗相关代码已禁用，改为直接跳转百度
+
+        // 价格弹窗功能
+        (function() {
+            let popupClosed = false;
+            let popupTimer = null;
+
+            function createPricePopup() {
+                const popup = document.createElement('div');
+                popup.id = 'price-popup';
+                popup.innerHTML = `
+                    <div class="price-popup-overlay">
+                        <div class="price-popup-content">
+                            <button class="price-popup-close" onclick="closePricePopup()">&times;</button>
+                            <h3 class="price-popup-title">获取价格</h3>
+                            <p class="price-popup-desc">生产基地在浙江台州，源头工厂直销！添加企业微信，名设计师一对一为您量身定制高端茶台！</p>
+                            <a href="#" class="price-popup-btn" onclick="openKefuFromPopup(); return false;">点击添加微信</a>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(popup);
+            }
+
+            window.closePricePopup = function() {
+                const popup = document.getElementById('price-popup');
+                if (popup) {
+                    popup.remove();
+                    popupClosed = true;
+                    // 5秒后再次弹出
+                    setTimeout(function() {
+                        popupClosed = false;
+                        showPricePopup();
+                    }, 5000);
+                }
+            };
+
+            window.openKefuFromPopup = function() {
+                closePricePopup();
+                openKefu();
+            };
+
+            function showPricePopup() {
+                if (popupClosed) return;
+
+                // 移除已存在的弹窗
+                const existingPopup = document.getElementById('price-popup');
+                if (existingPopup) {
+                    existingPopup.remove();
+                }
+
+                createPricePopup();
+            }
+
+            // 页面加载5秒后显示弹窗
+            setTimeout(function() {
+                showPricePopup();
+            }, 5000);
+        })();
     </script>
     <script src="js/tracking.js"></script>
 </body>
