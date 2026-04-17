@@ -728,6 +728,20 @@ function closeQRCodeModal() {
             box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
         }
 
+        /* Logo */
+        .header-logo-wrap {
+            position: fixed;
+            top: calc(10px + var(--safe-top));
+            left: 10px;
+            z-index: 100;
+        }
+        .header-logo {
+            height: 90px;
+            width: 90px;
+            opacity: 0.9;
+            filter: brightness(1.2);
+        }
+
         /* 右上角客服图标 */
         .customer-service-icon {
             position: fixed;
@@ -1281,21 +1295,10 @@ function closeQRCodeModal() {
                 max-width: 100%;
             }
 
-            /* 顶部导航 */
-            .mobile-header {
-                padding: 20px 60px;
-                background: rgba(10,10,10,0.95);
-            }
-            .header-logo {
-                height: 60px;
-                width: 60px;
-            }
-
             /* Hero区域 - PC端图片在上，文字在下 */
             .hero {
                 flex-direction: column;
                 min-height: auto;
-                padding-top: 100px;
             }
             .hero-slider {
                 width: 100%;
@@ -1440,10 +1443,10 @@ var _hmt = _hmt || [];
 </script>
 </head>
 <body>
-    <!-- 顶部导航 -->
-    <header class="mobile-header">
+    <!-- Logo -->
+    <div class="header-logo-wrap">
         <img src="images/logo.png" alt="無界" class="header-logo">
-    </header>
+    </div>
 
     <!-- 右上角客服图标 -->
     <a href="#" class="customer-service-icon" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '右上角图标', 1]); return false;">
