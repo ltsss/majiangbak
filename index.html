@@ -1465,7 +1465,7 @@ var _hmt = _hmt || [];
             <h1 class="hero-title">無界<span>茶台</span></h1>
             <div class="hero-line"></div>
             <p class="hero-subtitle">只卖高端 · 不做杂货铺<br>为您打造独属的生意"场"！</p>
-            <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', 'Hero区域按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
+            <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', 'Hero区域按钮', 1]); return false;">加微信享受定制服务</a>
         </div>
     </section>
 
@@ -1587,7 +1587,7 @@ var _hmt = _hmt || [];
                     经营范围：品牌管理、家具销售、家具零配件销售、家居用品销售、建筑装饰材料销售等业务
                 </div>
             </div>
-            <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '销售代理下方按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
+            <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '销售代理下方按钮', 1]); return false;">加微信享受定制服务</a>
         </div>
     </section>
 
@@ -1700,7 +1700,7 @@ var _hmt = _hmt || [];
                 </div>
             </div>
         </div>
-        <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '尊享定制下方按钮', 1]); return false;">点击加微信，了解源头工厂价格</a>
+        <a href="#" class="hero-cta-btn electric-text" onclick="openKefu(); _hmt.push(['_trackEvent', '客服', '点击', '尊享定制下方按钮', 1]); return false;">加微信享受定制服务</a>
     </section>
 
     <!-- 客户评价 -->
@@ -1821,11 +1821,7 @@ var _hmt = _hmt || [];
                 if (popup) {
                     popup.remove();
                     popupClosed = true;
-                    // 5秒后再次弹出
-                    setTimeout(function() {
-                        popupClosed = false;
-                        showPricePopup();
-                    }, 5000);
+                    // 用户关闭后不再弹出
                 }
             };
 
@@ -1846,10 +1842,10 @@ var _hmt = _hmt || [];
                 createPricePopup();
             }
 
-            // 页面加载5秒后显示弹窗
+            // 页面加载10秒后显示弹窗
             setTimeout(function() {
                 showPricePopup();
-            }, 5000);
+            }, 10000);
         })();
     </script>
     <script src="js/tracking.js"></script>
