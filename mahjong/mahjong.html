@@ -241,6 +241,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            loading: eager;
         }
         .hero-badge {
             position: absolute;
@@ -342,6 +343,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            loading: lazy;
         }
         .feature-content h3 {
             font-size: 32px;
@@ -1063,28 +1065,60 @@
 
         @media (max-width: 768px) {
             .header-wechat { display: none; }
-            .hero { padding-top: 80px; }
-            .hero-text h1 { font-size: 28px; }
-            .hero-subtitle { font-size: 16px; }
+            .hero { padding-top: 80px; min-height: auto; padding-bottom: 40px; }
+            .hero-content { gap: 30px; }
+            .hero-text h1 { font-size: 26px; line-height: 1.4; }
+            .hero-subtitle { font-size: 15px; }
+            .hero-features { gap: 10px; margin-bottom: 30px; }
+            .hero-feature { padding: 8px 16px; font-size: 13px; }
+            .hero-image-placeholder { aspect-ratio: 1/1; max-height: 300px; }
             .btn { padding: 14px 30px; font-size: 16px; width: 100%; }
-            .section-title h2 { font-size: 26px; }
-            .scenario-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 100%; }
-            .scenario-card { padding: 20px 12px; min-height: 180px; }
-            .scenario-icon { width: 48px; height: 48px; font-size: 20px; margin-bottom: 12px; }
-            .scenario-card h3 { font-size: 15px; margin-bottom: 8px; }
-            .scenario-card p { font-size: 12px; line-height: 1.5; }
-            .trust-grid, .offer-grid { grid-template-columns: 1fr; }
-            .factory-stats { grid-template-columns: 1fr; }
-            .factory-images { grid-template-columns: 1fr; }
-            .factory-features { grid-template-columns: 1fr; }
-            .spec-table { font-size: 14px; }
-            .spec-table th, .spec-table td { padding: 15px 10px; }
-            .countdown-item { padding: 15px 20px; min-width: 70px; }
-            .countdown-item .number { font-size: 32px; }
-            .contact-info { flex-direction: column; gap: 20px; }
-            .float-cta-group { bottom: 20px; right: 20px; }
-            .float-btn { width: 60px; height: 60px; font-size: 24px; }
+            .section-title { margin-bottom: 40px; }
+            .section-title h2 { font-size: 24px; }
+            .section-title p { font-size: 15px; }
+            .feature-block { gap: 30px; margin-bottom: 60px; }
+            .feature-image { aspect-ratio: 1/1; max-height: 280px; }
+            .feature-content h3 { font-size: 22px; }
+            .feature-content > p { font-size: 15px; }
+            .feature-list li { padding: 12px 0; font-size: 14px; }
+            .scenario-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; }
+            .scenario-card { padding: 18px 10px; min-height: 160px; }
+            .scenario-icon { width: 44px; height: 44px; font-size: 18px; margin-bottom: 10px; }
+            .scenario-card h3 { font-size: 14px; margin-bottom: 6px; }
+            .scenario-card p { font-size: 11px; line-height: 1.4; }
+            .trust-grid, .offer-grid { grid-template-columns: 1fr; gap: 15px; }
+            .factory-stats { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .factory-images { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .factory-features { grid-template-columns: 1fr; gap: 20px; }
+            .factory-image { aspect-ratio: 4/3; }
+            .about-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .about-image { aspect-ratio: 1/1; }
+            .spec-table { font-size: 13px; }
+            .spec-table th, .spec-table td { padding: 12px 8px; }
+            .countdown-item { padding: 12px 16px; min-width: 60px; }
+            .countdown-item .number { font-size: 28px; }
+            .contact-info { flex-direction: column; gap: 15px; }
+            .float-cta-group { bottom: 15px; right: 15px; }
+            .float-btn { width: 56px; height: 56px; font-size: 22px; }
             .float-tooltip { display: none; }
+            .footer-cta { padding: 60px 20px; min-height: auto; }
+            .footer-cta h2 { font-size: 28px; }
+            .footer-cta > p { font-size: 15px; margin-bottom: 30px; }
+            .footer-copyright { margin-top: 30px; font-size: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 22px; }
+            .hero-subtitle { font-size: 14px; }
+            .section-title h2 { font-size: 20px; }
+            .scenario-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .scenario-card { padding: 15px 8px; min-height: 140px; }
+            .scenario-icon { width: 40px; height: 40px; font-size: 16px; }
+            .scenario-card h3 { font-size: 13px; }
+            .scenario-card p { font-size: 10px; }
+            .feature-content h3 { font-size: 20px; }
+            .feature-image { max-height: 240px; }
+            .about-gallery { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -1562,6 +1596,26 @@
         }
         
         updateCountdown();
+
+        // 图片懒加载优化
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '50px 0px',
+                threshold: 0.01
+            });
+
+            document.querySelectorAll('img').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
     </script>
 </body>
 </html>
