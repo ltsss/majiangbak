@@ -39,10 +39,10 @@
         })();
 
         // 微信弹窗
-        window.openWechatModal = function() {
+        window.openWechatModal = function(buttonName) {
             const modal = document.getElementById('wechat-modal');
             if (modal) modal.classList.add('active');
-            trackKefuClick('微信咨询入口');
+            trackKefuClick(buttonName || '微信咨询入口');
         };
 
         window.closeWechatModal = function() {
@@ -1020,7 +1020,7 @@
             justify-content: center;
             color: var(--gray);
             font-size: 14px;
-            border: 2px dashed #ddd;
+            overflow: hidden;
         }
         .wechat-modal-btn {
             display: inline-block;
@@ -1130,7 +1130,7 @@
                 <div class="logo-icon"><img src="images/logo.PNG" alt="無界"></div>
                 無界麻将机
             </div>
-            <div class="header-wechat" onclick="openWechatModal()">
+            <div class="header-wechat" onclick="openWechatModal('麻将-头部-微信咨询')">
                 <div class="wechat-icon">💬</div>
                 <div class="wechat-text">
                     <div class="wechat-label">微信咨询</div>
@@ -1153,7 +1153,7 @@
                     <span class="hero-feature">全国包邮安装</span>
                 </div>
                 <div class="hero-cta">
-                    <a href="#" class="btn btn-wechat" onclick="return openWechatModal();">💬 微信咨询 领取专属优惠</a>
+                    <a href="#" class="btn btn-wechat" onclick="return openWechatModal('麻将-首屏-领取优惠');">💬 微信咨询 领取专属优惠</a>
                     <a href="#specs" class="btn btn-secondary">查看产品详情</a>
                 </div>
             </div>
@@ -1174,23 +1174,23 @@
                 <p>扫码添加客服，享受一对一专属服务</p>
             </div>
             <div class="wechat-grid">
-                <div class="wechat-card" onclick="openWechatModal()">
+                <div class="wechat-card" onclick="openWechatModal('麻将-微信区-产品咨询')">
                     <div class="wechat-card-icon">💬</div>
                     <h3>产品咨询</h3>
                     <p>了解产品详情、规格参数、功能特点</p>
-                    <a href="#" class="wechat-card-btn" onclick="event.stopPropagation(); openWechatModal(); return false;">立即咨询</a>
+                    <a href="#" class="wechat-card-btn" onclick="event.stopPropagation(); openWechatModal('麻将-微信区-产品咨询'); return false;">立即咨询</a>
                 </div>
-                <div class="wechat-card" onclick="openWechatModal()">
+                <div class="wechat-card" onclick="openWechatModal('麻将-微信区-优惠活动')">
                     <div class="wechat-card-icon">🎁</div>
                     <h3>优惠活动</h3>
                     <p>获取最新优惠信息、专属折扣价格</p>
-                    <a href="#" class="wechat-card-btn" onclick="event.stopPropagation(); openWechatModal(); return false;">领取优惠</a>
+                    <a href="#" class="wechat-card-btn" onclick="event.stopPropagation(); openWechatModal('麻将-微信区-优惠活动'); return false;">领取优惠</a>
                 </div>
-                <div class="wechat-card" onclick="openWechatModal()">
+                <div class="wechat-card" onclick="openWechatModal('麻将-微信区-售后服务')">
                     <div class="wechat-card-icon">🛠️</div>
                     <h3>售后服务</h3>
                     <p>安装指导、使用教程、售后保障</p>
-                    <a href="#" class="wechat-card-btn" onclick="event.stopPropagation(); openWechatModal(); return false;">联系客服</a>
+                    <a href="#" class="wechat-card-btn" onclick="event.stopPropagation(); openWechatModal('麻将-微信区-售后服务'); return false;">联系客服</a>
                 </div>
             </div>
         </div>
@@ -1448,7 +1448,7 @@
                 </div>
             </div>
             <div class="process-cta">
-                <a href="#" class="btn btn-wechat" onclick="return openWechatModal();">💬 微信咨询定制方案</a>
+                <a href="#" class="btn btn-wechat" onclick="return openWechatModal('麻将-流程-定制方案');">💬 微信咨询定制方案</a>
             </div>
         </div>
     </section>
@@ -1535,13 +1535,13 @@
         <div class="container">
             <h2>高品质麻将机，选我们就对了</h2>
             <p>专注麻将机生产研发多年，用心做好每一台产品，兼顾品质、实用与性价比，为您打造优质娱乐体验。</p>
-            <a href="#" class="btn btn-wechat" onclick="return openWechatModal();" style="margin-top: auto; transform: translateY(15px);">💬 微信咨询 获取专属优惠</a>
+            <a href="#" class="btn btn-wechat" onclick="return openWechatModal('麻将-底部-获取优惠');" style="margin-top: auto; transform: translateY(15px);">💬 微信咨询 获取专属优惠</a>
             <div class="footer-copyright" style="margin-top: 40px; text-align: center; color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.8;">
                 <p>@無界麻将机 版权所有</p>
                 <p style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
                     <a href="http://beian.miit.gov.cn" target="_blank" style="color: rgba(255,255,255,0.6); text-decoration: underline; transition: color 0.3s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">吉ICP备2026002947号-1</a>
                     <span>/</span>
-                    <img src="333.jpg" alt="公安备案" style="width: 16px; height: 16px;">
+                    <img src="/mahjong/333.jpg" alt="公安备案" style="width: 16px; height: 16px;">
                     <span>吉公网安备22240402222521号</span>
                 </p>
             </div>
@@ -1550,7 +1550,7 @@
 
     <!-- 悬浮客服按钮 -->
     <div class="float-cta-group">
-        <a href="#" class="float-btn float-btn-wechat" onclick="return openWechatModal();">
+        <a href="#" class="float-btn float-btn-wechat" onclick="return openWechatModal('麻将-悬浮按钮');">
             💬
             <div class="float-tooltip">微信咨询</div>
         </a>
@@ -1563,7 +1563,7 @@
             <div class="wechat-modal-icon">💬</div>
             <h3>扫码添加微信客服</h3>
             <p>专业客服一对一为您解答</p>
-            <div class="wechat-modal-qr">[微信二维码]</div>
+            <div class="wechat-modal-qr"><img src="/mahjong/kefu-qrcode.png" alt="微信二维码" style="width: 100%; height: 100%; object-fit: contain;"></div>
             <a href="https://work.weixin.qq.com/kfid/kfcbcbba1b84e6621a1" target="_blank" class="wechat-modal-btn">点击直接咨询</a>
         </div>
     </div>
